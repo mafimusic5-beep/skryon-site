@@ -1,4 +1,12 @@
 .env
-node_modules
+.env.*
+*.pem
+*.key
+*.bak
+*.tar.gz
+*.zip
+*.exe
+*.apk
 *.db
-*.sqlite
+*.sqlite*
+node_modules/
