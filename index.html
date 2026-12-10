@@ -5634,10 +5634,13 @@ document.addEventListener('DOMContentLoaded', function () {
 <style>
 #sk-download-sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,520px);max-width:100%;max-height:calc(100% - 24px);box-sizing:border-box;padding:0;border:0;border-radius:26px 26px 0 0;background:#fff;color:#161916;overflow:auto;overscroll-behavior:contain;box-shadow:0 -8px 36px rgba(0,0,0,.09);font-family:inherit;transform:translateY(100%);opacity:0;transition:transform 350ms cubic-bezier(.22,.8,.25,1),opacity 250ms ease}
 #sk-download-sheet[open]{display:block}
+#sk-download-sheet{height:45vh;height:45dvh;min-height:min(230px,calc(100% - 24px))}
 #sk-download-sheet.sk-sheet-visible{transform:translateY(0);opacity:1}
 #sk-download-sheet::backdrop{background:rgba(0,0,0,.24);opacity:0;transition:opacity 350ms ease}
 #sk-download-sheet.sk-sheet-visible::backdrop{opacity:1}
-#sk-download-sheet .sk-sheet-content{box-sizing:border-box;padding:6px 24px calc(38px + env(safe-area-inset-bottom,0px));text-align:center}
+#sk-download-sheet .sk-sheet-content{box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;align-items:center;padding:6px 24px calc(24px + env(safe-area-inset-bottom,0px));text-align:center}
+#sk-download-sheet .sk-sheet-title{margin-top:auto!important}
+#sk-download-sheet .sk-sheet-retry{margin-bottom:auto!important}
 #sk-download-sheet .sk-sheet-grab{appearance:none;display:flex;align-items:center;justify-content:center;width:64px;height:40px;margin:0 auto 13px;padding:0;background:transparent;border:0;border-radius:12px;cursor:pointer;touch-action:none}
 #sk-download-sheet .sk-sheet-grab::before{content:"";display:block;width:36px;height:4px;border-radius:99px;background:#d4d4d4}
 #sk-download-sheet .sk-sheet-title{margin:0 auto 16px;font-size:clamp(21px,5.6vw,25px);font-weight:620;letter-spacing:-.035em;line-height:1.24;color:#161916;text-align:center}
