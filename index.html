@@ -4083,15 +4083,15 @@ main,
     </div>
     <div class="sk-device-panel sk-device-panel--android">
       <p class="sk-device-description">Для смартфонов и планшетов на базе Android</p>
-      <a class="sk-device-download" href="/downloads/android/Skryon.apk" aria-label="Скачать Skryon для Android"><span>Скачать приложение</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 19.5h16"/></svg></a>
+      <a class="sk-device-download" download href="/downloads/android/Skryon.apk" aria-label="Скачать Skryon для Android"><span>Скачать приложение</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 19.5h16"/></svg></a>
     </div>
     <div class="sk-device-panel sk-device-panel--tv">
       <p class="sk-device-description">Для телевизоров и приставок на базе Android TV</p>
-      <a class="sk-device-download" href="/downloads/android-tv/SkryonTV.apk" aria-label="Скачать Skryon для Android TV"><span>Скачать приложение</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 19.5h16"/></svg></a>
+      <a class="sk-device-download" download href="/downloads/android-tv/SkryonTV.apk" aria-label="Скачать Skryon для Android TV"><span>Скачать приложение</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 19.5h16"/></svg></a>
     </div>
     <div class="sk-device-panel sk-device-panel--windows">
       <p class="sk-device-description">Для компьютеров и ноутбуков на базе Windows</p>
-      <a class="sk-device-download" href="/downloads/windows/SkryonSetup.exe" aria-label="Скачать Skryon для Windows"><span>Скачать приложение</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 19.5h16"/></svg></a>
+      <a class="sk-device-download" download href="/downloads/windows/SkryonSetup.exe" aria-label="Скачать Skryon для Windows"><span>Скачать приложение</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 19.5h16"/></svg></a>
     </div>
     <p class="sk-device-steps">Скачайте <span aria-hidden="true">·</span> Установите <span aria-hidden="true">·</span> Активируйте</p>
   </fieldset>
@@ -5629,5 +5629,108 @@ document.addEventListener('DOMContentLoaded', function () {
 @media(max-width:360px){.sk-device-picker .sk-device-tabs{padding:4px;gap:1px}.sk-device-picker .sk-device-tab{min-height:66px;gap:5px}.sk-device-picker .sk-device-tab svg{width:23px;height:23px}.sk-device-picker .sk-device-download{padding-inline:14px}.sk-device-picker .sk-device-steps{gap:4px}}
 @media(prefers-reduced-motion:reduce){.sk-device-picker .sk-device-tab,.sk-device-picker .sk-device-download{transition:none}}
 </style>
+
+<!-- SKRYON_DOWNLOAD_BOTTOM_SHEET_V1 -->
+<style>
+#sk-download-sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,520px);max-width:100%;max-height:calc(100% - 24px);box-sizing:border-box;padding:0;border:0;border-radius:26px 26px 0 0;background:#fff;color:#161916;overflow:auto;overscroll-behavior:contain;box-shadow:0 -8px 36px rgba(0,0,0,.09);font-family:inherit;transform:translateY(100%);opacity:0;transition:transform 350ms cubic-bezier(.22,.8,.25,1),opacity 250ms ease}
+#sk-download-sheet[open]{display:block}
+#sk-download-sheet.sk-sheet-visible{transform:translateY(0);opacity:1}
+#sk-download-sheet::backdrop{background:rgba(0,0,0,.24);opacity:0;transition:opacity 350ms ease}
+#sk-download-sheet.sk-sheet-visible::backdrop{opacity:1}
+#sk-download-sheet .sk-sheet-content{box-sizing:border-box;padding:6px 24px calc(38px + env(safe-area-inset-bottom,0px));text-align:center}
+#sk-download-sheet .sk-sheet-grab{appearance:none;display:flex;align-items:center;justify-content:center;width:64px;height:40px;margin:0 auto 13px;padding:0;background:transparent;border:0;border-radius:12px;cursor:pointer;touch-action:none}
+#sk-download-sheet .sk-sheet-grab::before{content:"";display:block;width:36px;height:4px;border-radius:99px;background:#d4d4d4}
+#sk-download-sheet .sk-sheet-title{margin:0 auto 16px;font-size:clamp(21px,5.6vw,25px);font-weight:620;letter-spacing:-.035em;line-height:1.24;color:#161916;text-align:center}
+#sk-download-sheet .sk-sheet-copy{margin:0;font-size:14px;line-height:1.55;color:#777d79;text-align:center}
+#sk-download-sheet .sk-sheet-retry{display:inline-block;margin:2px 0 0;padding:7px 4px;color:#161916;background:transparent;border:0;font-size:14px;font-weight:500;line-height:1.4;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#sk-download-sheet .sk-sheet-grab:focus-visible,#sk-download-sheet .sk-sheet-retry:focus-visible{outline:2px solid #176b43;outline-offset:3px}
+@media(min-width:700px){#sk-download-sheet{width:480px}#sk-download-sheet .sk-sheet-content{padding-bottom:44px}}
+@media(prefers-reduced-motion:reduce){#sk-download-sheet,#sk-download-sheet::backdrop{transition:none}}
+</style>
+<dialog id="sk-download-sheet" aria-labelledby="sk-sheet-title" aria-describedby="sk-sheet-copy">
+  <div class="sk-sheet-content">
+    <button class="sk-sheet-grab" type="button" aria-label="Закрыть панель загрузки"></button>
+    <h2 class="sk-sheet-title" id="sk-sheet-title">Началась загрузка приложения…</h2>
+    <p class="sk-sheet-copy" id="sk-sheet-copy">Если загрузка не началась,</p>
+    <a class="sk-sheet-retry" download>скачайте повторно.</a>
+  </div>
+</dialog>
+<script>
+(function(){
+  var sheet=document.getElementById('sk-download-sheet');
+  if(!sheet || typeof sheet.showModal!=='function')return;
+  var retry=sheet.querySelector('.sk-sheet-retry'),grab=sheet.querySelector('.sk-sheet-grab');
+  var source=null,closeTimer=0,frame=0,closing=false,previousOverflow='',pointer=null,suppressClick=false;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function finishClose(){if(closeTimer){clearTimeout(closeTimer);closeTimer=0;}if(sheet.open)sheet.close();}
+  function dismiss(){
+    if(!sheet.open||closing)return;
+    closing=true;
+    if(frame){cancelAnimationFrame(frame);frame=0;}
+    sheet.classList.remove('sk-sheet-visible');
+    sheet.style.removeProperty('transition');
+    sheet.style.removeProperty('transform');
+    if(reduced.matches)finishClose();else closeTimer=setTimeout(finishClose,370);
+  }
+  function show(link){
+    if(sheet.open)return;
+    source=link;retry.href=link.href;
+    previousOverflow=document.documentElement.style.overflow;
+    try{sheet.showModal();}catch(e){source=null;return;}
+    document.documentElement.style.overflow='hidden';
+    sheet.getBoundingClientRect();
+    frame=requestAnimationFrame(function(){
+      frame=0;if(sheet.open&&!closing)sheet.classList.add('sk-sheet-visible');
+    });
+  }
+  document.querySelectorAll('.sk-device-picker .sk-device-download').forEach(function(link){
+    link.addEventListener('click',function(e){
+      if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      // Preserve the native download and user activation.
+      show(link);
+    });
+  });
+  grab.addEventListener('click',function(e){if(suppressClick&&e.detail!==0){suppressClick=false;return;}dismiss();});
+  sheet.addEventListener('cancel',function(e){e.preventDefault();dismiss();});
+  sheet.addEventListener('click',function(e){
+    if(e.target!==sheet)return;
+    var r=sheet.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss();
+  });
+  sheet.addEventListener('close',function(){
+    if(closeTimer){clearTimeout(closeTimer);closeTimer=0;}
+    if(frame){cancelAnimationFrame(frame);frame=0;}
+    closing=false;pointer=null;suppressClick=false;
+    sheet.classList.remove('sk-sheet-visible');
+    sheet.style.removeProperty('transform');sheet.style.removeProperty('transition');
+    document.documentElement.style.overflow=previousOverflow;
+    if(source&&source.isConnected)source.focus({preventScroll:true});
+    source=null;
+  });
+  grab.addEventListener('pointerdown',function(e){
+    if(closing||!sheet.classList.contains('sk-sheet-visible')||e.button!==0)return;
+    suppressClick=false;pointer={id:e.pointerId,y:e.clientY,dy:0};
+    grab.setPointerCapture(e.pointerId);
+  });
+  grab.addEventListener('pointermove',function(e){
+    if(!pointer||pointer.id!==e.pointerId)return;
+    pointer.dy=Math.max(0,e.clientY-pointer.y);
+    if(pointer.dy>5||suppressClick){
+      suppressClick=true;
+      sheet.style.transition='none';
+      sheet.style.transform='translateY('+pointer.dy+'px)';
+    }
+  });
+  function endDrag(e,cancelled){
+    if(!pointer||pointer.id!==e.pointerId)return;
+    var dy=pointer.dy;pointer=null;
+    sheet.style.removeProperty('transition');
+    if(!cancelled&&dy>65){dismiss();return;}
+    sheet.style.removeProperty('transform');
+  }
+  grab.addEventListener('pointerup',function(e){endDrag(e,false);});
+  grab.addEventListener('pointercancel',function(e){endDrag(e,true);});
+})();
+</script>
 </body>
 </html>
