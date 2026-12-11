@@ -103,6 +103,7 @@ a {
   inset: 0;
   z-index: -3;
   background-image: url("./assets/skryon-panther-white-hero.png");
+  background-image: url("./assets/skryon-panther-white-hero.webp");
   background-position: center right;
   background-size: cover;
 }
