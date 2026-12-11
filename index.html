@@ -5634,7 +5634,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <style>
 #sk-download-sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,520px);max-width:100%;max-height:calc(100% - 24px);box-sizing:border-box;padding:0;border:0;border-radius:26px 26px 0 0;background:#fff;color:#161916;overflow:auto;overscroll-behavior:contain;box-shadow:0 -8px 36px rgba(0,0,0,.09);font-family:inherit;transform:translateY(100%);opacity:0;transition:transform 350ms cubic-bezier(.22,.8,.25,1),opacity 250ms ease}
 #sk-download-sheet[open]{display:block}
-#sk-download-sheet{height:45vh;height:45dvh;min-height:min(230px,calc(100% - 24px))}
+#sk-download-sheet{height:52vh;height:52dvh;min-height:min(230px,calc(100% - 24px))}
 #sk-download-sheet.sk-sheet-visible{transform:translateY(0);opacity:1}
 #sk-download-sheet::backdrop{background:rgba(0,0,0,.24);opacity:0;transition:opacity 350ms ease}
 #sk-download-sheet.sk-sheet-visible::backdrop{opacity:1}
@@ -5646,14 +5646,16 @@ document.addEventListener('DOMContentLoaded', function () {
 #sk-download-sheet .sk-sheet-title{margin:0 auto 16px;font-size:clamp(21px,5.6vw,25px);font-weight:620;letter-spacing:-.035em;line-height:1.24;color:#161916;text-align:center}
 #sk-download-sheet .sk-sheet-copy{margin:0;font-size:14px;line-height:1.55;color:#777d79;text-align:center}
 #sk-download-sheet .sk-sheet-retry{display:inline-block;margin:2px 0 0;padding:7px 4px;color:#161916;background:transparent;border:0;font-size:14px;font-weight:500;line-height:1.4;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-#sk-download-sheet .sk-sheet-grab:focus-visible,#sk-download-sheet .sk-sheet-retry:focus-visible{outline:2px solid #176b43;outline-offset:3px}
+#sk-download-sheet .sk-sheet-grab:focus{outline:none;box-shadow:none}
+#sk-download-sheet.sk-sheet-keyboard .sk-sheet-grab:focus-visible,#sk-download-sheet .sk-sheet-retry:focus-visible{outline:2px solid #176b43;outline-offset:3px}
+#sk-download-sheet .sk-sheet-title:focus{outline:none}
 @media(min-width:700px){#sk-download-sheet{width:480px}#sk-download-sheet .sk-sheet-content{padding-bottom:44px}}
 @media(prefers-reduced-motion:reduce){#sk-download-sheet,#sk-download-sheet::backdrop{transition:none}}
 </style>
 <dialog id="sk-download-sheet" aria-labelledby="sk-sheet-title" aria-describedby="sk-sheet-copy">
   <div class="sk-sheet-content">
     <button class="sk-sheet-grab" type="button" aria-label="Закрыть панель загрузки"></button>
-    <h2 class="sk-sheet-title" id="sk-sheet-title">Началась загрузка приложения…</h2>
+    <h2 class="sk-sheet-title" id="sk-sheet-title" tabindex="-1" autofocus>Началась загрузка приложения…</h2>
     <p class="sk-sheet-copy" id="sk-sheet-copy">Если загрузка не началась,</p>
     <a class="sk-sheet-retry" download>скачайте повторно.</a>
   </div>
@@ -5678,9 +5680,11 @@ document.addEventListener('DOMContentLoaded', function () {
   function show(link){
     if(sheet.open)return;
     source=link;retry.href=link.href;
+    sheet.classList.remove('sk-sheet-keyboard');
     previousOverflow=document.documentElement.style.overflow;
     try{sheet.showModal();}catch(e){source=null;return;}
     document.documentElement.style.overflow='hidden';
+    sheet.querySelector('.sk-sheet-title').focus({preventScroll:true});
     sheet.getBoundingClientRect();
     frame=requestAnimationFrame(function(){
       frame=0;if(sheet.open&&!closing)sheet.classList.add('sk-sheet-visible');
@@ -5693,6 +5697,8 @@ document.addEventListener('DOMContentLoaded', function () {
       show(link);
     });
   });
+  sheet.addEventListener('keydown',function(e){if(e.key==='Tab')sheet.classList.add('sk-sheet-keyboard');});
+  sheet.addEventListener('pointerdown',function(){sheet.classList.remove('sk-sheet-keyboard');});
   grab.addEventListener('click',function(e){if(suppressClick&&e.detail!==0){suppressClick=false;return;}dismiss();});
   sheet.addEventListener('cancel',function(e){e.preventDefault();dismiss();});
   sheet.addEventListener('click',function(e){
