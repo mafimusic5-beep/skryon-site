@@ -54,8 +54,9 @@ window.setTimeout(function(){
     <title>Skryon VPN — защита соединения и приватности</title>
     <meta name="description" content="Skryon VPN — защищённое подключение к интернету. Оформление доступа, помощь с настройкой и поддержка сервиса.">
     <link rel="icon" href="./assets/skryon-logo.png" />
-    <link rel="preload" as="image" type="image/webp" href="/assets/skryon-panther-white-hero.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="./styles.css?v=20261211-hero-webp" />
+    <link rel="preload" as="image" type="image/webp" media="(max-width: 720px)" href="/assets/skryon-panther-white-hero-mobile.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" media="not all and (max-width: 720px)" href="/assets/skryon-panther-white-hero.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="./styles.css?v=20261211-hero-mobile" />
   
 
 

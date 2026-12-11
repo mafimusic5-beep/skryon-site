@@ -108,6 +108,12 @@ a {
   background-size: cover;
 }
 
+@media (max-width: 720px) {
+  .hero-image {
+    background-image: url("./assets/skryon-panther-white-hero-mobile.webp");
+  }
+}
+
 .hero-wash {
   position: absolute;
   inset: 0;
