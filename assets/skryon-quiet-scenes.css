@@ -1,0 +1,160 @@
+/* Quiet device scenes. The chosen photography is the artwork; the white margins
+   are cropped responsively, never the devices. All photos are illustrative. */
+.sk-love .sk-quiet-section {
+  background:#fff !important;
+  border:0 !important;
+}
+.sk-love .sk-quiet-section .sk-quiet-scene {
+  display:grid !important;
+  position:relative !important;
+  grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr) !important;
+  align-items:center !important;
+  gap:clamp(24px,4vw,70px) !important;
+  min-height:0 !important;
+  height:auto !important;
+  margin-inline:auto !important;
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.sk-love .sk-quiet-section .sk-quiet-copy {
+  grid-column:1 !important;
+  grid-row:1 !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:540px !important;
+  margin:0 !important;
+}
+.sk-love .sk-quiet-section .sk-quiet-copy h2 {
+  font-size:clamp(48px,5.25vw,76px) !important;
+  font-weight:430 !important;
+  line-height:.99 !important;
+  letter-spacing:-.055em !important;
+  margin:0 !important;
+}
+.sk-love .sk-quiet-section .sk-quiet-copy > p {
+  margin:24px 0 0 !important;
+  font-size:clamp(16px,1.45vw,19px) !important;
+  line-height:1.55 !important;
+  max-width:470px !important;
+}
+.sk-love .sk-quiet-section .sk-quiet-visual {
+  position:relative !important;
+  grid-column:2 !important;
+  grid-row:1 !important;
+  aspect-ratio:1.6;
+  width:100% !important;
+  max-width:720px !important;
+  min-width:0 !important;
+  margin:0 auto !important;
+  height:auto !important;
+  overflow:hidden !important;
+  isolation:isolate;
+  background:#fff;
+  border:0 !important;
+  box-shadow:none !important;
+}
+.sk-love .sk-quiet-section .sk-quiet-image {
+  position:absolute !important;
+  display:block;
+  width:145% !important;
+  max-width:none !important;
+  height:auto !important;
+  right:-2% !important;
+  top:50% !important;
+  left:auto !important;
+  transform:translateY(-55%) !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  pointer-events:none;
+  user-select:none;
+}
+.sk-love .sk-quiet-section .sk-quiet-visual--phone {
+  aspect-ratio:1/1;
+  max-width:650px !important;
+}
+.sk-love .sk-quiet-section .sk-quiet-visual--phone .sk-quiet-image {
+  width:180% !important;
+  right:-18% !important;
+  transform:translateY(-52%) !important;
+}
+.sk-love .sk-quiet-section .sk-quiet-visual {
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 3%,#000 97%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 3%,#000 97%,transparent);
+  mask-composite:intersect;
+}
+.sk-love .sk-quiet-radio {
+  position:absolute !important;
+  width:1px !important;
+  height:1px !important;
+  overflow:hidden !important;
+  opacity:0;
+  clip-path:inset(50%);
+  margin:0;
+}
+.sk-love .sk-quiet-choices {
+  display:flex;
+  align-items:center;
+  gap:24px;
+  margin:22px 0 0;
+}
+.sk-love .sk-quiet-choices label {
+  display:inline-flex;
+  min-height:44px;
+  align-items:center;
+  padding:0 0 2px;
+  color:#797e7a;
+  border-bottom:1px solid transparent;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:500;
+  transition:color .18s ease,border-color .18s ease;
+}
+.sk-love .sk-quiet-choices label:hover {color:#121613}
+#sk-quiet-tablet:checked ~ .sk-quiet-copy label[for="sk-quiet-tablet"],
+#sk-quiet-laptop:checked ~ .sk-quiet-copy label[for="sk-quiet-laptop"] {
+  color:#111412;
+  border-bottom-color:#111412;
+}
+#sk-quiet-tablet:focus-visible ~ .sk-quiet-copy label[for="sk-quiet-tablet"],
+#sk-quiet-laptop:focus-visible ~ .sk-quiet-copy label[for="sk-quiet-laptop"] {
+  outline:2px solid #176b43;
+  outline-offset:4px;
+  border-radius:3px;
+}
+.sk-love .sk-quiet-devices .sk-quiet-laptop-image {display:none;}
+#sk-quiet-laptop:checked ~ .sk-quiet-visual .sk-quiet-laptop-image {display:block;}
+#sk-quiet-laptop:checked ~ .sk-quiet-visual .sk-quiet-tablet-image {display:none;}
+.sk-love .sk-quiet-section .sk-story-list {margin:28px 0 0;}
+.sk-love .sk-quiet-section .sk-story-row {
+  grid-template-columns:1fr !important;
+  gap:0 !important;
+  padding:16px 0 !important;
+}
+.sk-love .sk-quiet-section .sk-story-row h3 {font-size:clamp(16px,1.5vw,20px);}
+@media(min-width:901px){
+  .sk-love .sk-everywhere.sk-quiet-section {padding-top:90px !important;padding-bottom:58px !important;}
+  .sk-love .sk-tv.sk-quiet-section {padding-top:58px !important;padding-bottom:58px !important;}
+  .sk-love .sk-story.sk-quiet-section {padding-top:58px !important;padding-bottom:28px !important;}
+}
+@media(max-width:900px){
+  .sk-love .sk-quiet-section .sk-quiet-scene {
+    grid-template-columns:minmax(0,1fr) !important;
+    row-gap:18px !important;
+  }
+  .sk-love .sk-quiet-section .sk-quiet-copy {grid-column:1 !important;grid-row:1 !important;max-width:620px !important;}
+  .sk-love .sk-quiet-section .sk-quiet-visual {grid-column:1 !important;grid-row:2 !important;max-width:600px !important;}
+  .sk-love .sk-quiet-section .sk-quiet-copy h2 {font-size:clamp(43px,9vw,59px) !important;}
+  .sk-love .sk-quiet-section .sk-quiet-copy > p {margin-top:18px !important;font-size:clamp(16px,2.4vw,19px) !important;}
+  .sk-love .sk-everywhere.sk-quiet-section {padding-top:60px !important;padding-bottom:32px !important;}
+  .sk-love .sk-tv.sk-quiet-section {padding-top:34px !important;padding-bottom:32px !important;}
+  .sk-love .sk-story.sk-quiet-section {padding-top:34px !important;padding-bottom:16px !important;}
+  .sk-love .sk-quiet-section .sk-quiet-visual--phone {max-width:400px !important;}
+  .sk-love .sk-quiet-choices {margin-top:12px;}
+}
+@media(prefers-reduced-motion:reduce){.sk-love .sk-quiet-choices label{transition:none}}
