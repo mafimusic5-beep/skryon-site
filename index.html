@@ -54,8 +54,8 @@ window.setTimeout(function(){
     <title>Skryon VPN — защита соединения и приватности</title>
     <meta name="description" content="Skryon VPN — защищённое подключение к интернету. Оформление доступа, помощь с настройкой и поддержка сервиса.">
     <link rel="icon" href="./assets/skryon-logo.png" />
-    <link rel="preload" as="image" type="image/webp" media="(max-width: 720px)" href="/assets/skryon-panther-white-hero-mobile.webp" fetchpriority="high" />
-    <link rel="preload" as="image" type="image/webp" media="not all and (max-width: 720px)" href="/assets/skryon-panther-white-hero.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" media="(orientation: portrait)" href="/assets/skryon-route-portrait.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" media="(orientation: landscape)" href="/assets/skryon-route-wide.webp" fetchpriority="high" />
     <link rel="stylesheet" href="./styles.css?v=20261211-hero-mobile" />
   
 
@@ -3568,53 +3568,28 @@ main,
 }
 </style>
 <!-- /SKRYON_TOP_SEAM_BLEND_V1 -->
+  <link rel="stylesheet" href="/assets/skryon-route-hero.css?v=20261228" />
 </head>
   <body>
-    <header class="site-header">
-      <a class="header-brand" href="/" aria-label="Skryon"><img src="/assets/skryon-android-wordmark.svg?v=20261210" alt="" class="header-wordmark" aria-hidden="true"></a>
-    </header>
-
     <main>
-      <section class="hero" aria-label="Главный экран Skryon">
-        <div class="hero-image" aria-hidden="true"></div>
-        <div class="hero-wash" aria-hidden="true"></div>
-
-        <div class="hero-content">
-          <p class="eyebrow">Система защиты</p>
-          <h1 class="hero-title" aria-label="Невидимый периметр">
-            <span class="title-word">Невидимый</span>
-            <span class="title-rail" aria-hidden="true">
-              <span class="title-line"></span>
-            </span>
-            <span class="title-word title-word-tight">периметр</span>
-          </h1>
-          <p class="lead">Skryon VPN — защищённое подключение к интернету для приватности вашего соединения.</p>
-
-          <div class="vpn-reminder" aria-label="Сигнал Skryon">
-            <span class="vpn-mark" aria-hidden="true">
-              <img src="./assets/skryon-logo.png" alt="" />
-            </span>
-            <span class="vpn-line" aria-hidden="true"></span>
-            <span class="vpn-copy">
-              <span>Защищённый туннель</span>
-              <strong>Зашифрованный периметр</strong>
-            </span>
+      <section class="sk-route-hero" aria-label="Главный экран Skryon">
+        <div class="sk-route-stage">
+          <a class="sk-route-brand" href="/" aria-label="Skryon — главная">Skryon</a>
+          <div class="sk-route-badge">VPN</div>
+          <div class="sk-route-art">
+            <picture>
+              <source media="(orientation: portrait)" srcset="/assets/skryon-route-portrait.webp" />
+              <img src="/assets/skryon-route-wide.webp" width="1536" height="864" alt="Чёрная пантера на скале. Указатель: Франкфурт." fetchpriority="high" decoding="async" />
+            </picture>
           </div>
-
-          <div class="hero-actions">
-            <a class="button button-primary" href="/checkout">
-              Запросить доступ
-            </a>
-          </div>
-
-          <div class="thin-signals" aria-label="Ключевые принципы Skryon">
-            <span id="vision">Наблюдение</span>
-            <span id="control">Контроль</span>
-            <span id="response">Реакция</span>
-          </div>
+          <h1 class="sk-route-title"><span class="sk-route-line">Защита в одно</span>
+            <span class="sk-route-line">касание</span></h1>
+          <p class="sk-route-description"><span class="sk-route-line">Защищённое подключение</span>
+            <span class="sk-route-line">к интернету.</span></p>
+          <a class="sk-route-connect" href="/checkout" aria-label="Включить VPN — оформить доступ"><span class="sk-route-sr">Включить VPN</span></a>
         </div>
+        <a class="sk-route-next" href="#skryon-devices" aria-label="Перейти к разделу устройств"></a>
       </section>
-
     </main>
   
 
@@ -3624,7 +3599,7 @@ main,
 
 <div class="sk-love">
 
-<section class="sk-everywhere">
+<section id="skryon-devices" class="sk-everywhere">
   <div class="sk-love__inner">
 
     <div class="sk-everywhere__head">

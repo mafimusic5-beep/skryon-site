@@ -1,0 +1,243 @@
+/* Skryon route hero — approved wide and portrait artboards.
+   The original WebP is cropped to the illustration only; headings and navigation are HTML. */
+.sk-route-hero {
+  --sk-vh: 1vh;
+  --sk-u: min(1vw, calc(var(--sk-vh) * 1.777778));
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #fefefe;
+  color: #080808;
+  font-family: Arial, Helvetica, sans-serif;
+}
+@supports (height: 100svh) {
+  .sk-route-hero { --sk-vh: 1svh; }
+}
+.sk-route-stage {
+  position: relative;
+  flex: none;
+  width: 100vw;
+  height: 56.25vw;
+  max-width: 177.777778vh;
+  max-height: 100vh;
+  width: calc(var(--sk-u) * 100);
+  height: calc(var(--sk-u) * 56.25);
+  max-width: 100%;
+  margin: 0 auto;
+}
+.sk-route-hero .sk-route-brand {
+  position: absolute;
+  top: 4.1%;
+  right: 4.05%;
+  z-index: 3;
+  color: #080808;
+  font-size: 4.5vw;
+  font-size: calc(var(--sk-u) * 4.5);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: 1;
+  text-decoration: none;
+}
+.sk-route-badge {
+  position: absolute;
+  top: 20.14%;
+  left: 4.9%;
+  display: grid;
+  place-items: center;
+  width: 7.3%;
+  height: 12.74%;
+  border-radius: 20%;
+  color: #fff;
+  background: #080808;
+  font-size: 2.5vw;
+  font-size: calc(var(--sk-u) * 2.5);
+  line-height: 1;
+  font-weight: 700;
+}
+.sk-route-art {
+  position: absolute;
+  z-index: 0;
+  left: 44.5%;
+  top: 16.5%;
+  width: 53.5%;
+  height: 73%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sk-route-art picture { display: block; }
+.sk-route-art img {
+  position: absolute;
+  display: block;
+  width: 186.915888%;
+  max-width: none;
+  height: auto;
+  left: -83.17757%;
+  top: -22.60274%;
+  margin: 0;
+}
+.sk-route-hero .sk-route-title,
+.sk-route-hero .sk-route-description {
+  position: absolute;
+  z-index: 1;
+  left: 4.95%;
+  margin: 0;
+  padding: 0;
+  color: #080808;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: left;
+}
+.sk-route-hero .sk-route-title {
+  top: 36.5%;
+  width: 42%;
+  font-size: 5.86vw;
+  font-size: calc(var(--sk-u) * 5.86);
+  font-weight: 700;
+  line-height: .96;
+  letter-spacing: -.043em;
+}
+.sk-route-hero .sk-route-description {
+  top: 59.15%;
+  width: 43.5%;
+  font-size: 3.12vw;
+  font-size: calc(var(--sk-u) * 3.12);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -.035em;
+}
+.sk-route-line { display: block; white-space: nowrap; }
+.sk-route-hero .sk-route-connect {
+  position: absolute;
+  z-index: 2;
+  left: 47.2%;
+  top: 35.775%;
+  transform: translateY(-50%);
+  width: 23%;
+  height: 8.15%;
+  min-height: 44px;
+  display: block;
+  border-radius: 7px;
+  background: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.sk-route-hero .sk-route-next {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  left: 50%;
+  bottom: 1.5%;
+  transform: translateX(-50%);
+  width: max(44px, calc(var(--sk-u) * 4.6));
+  height: max(44px, calc(var(--sk-u) * 3.8));
+  color: #080808;
+  border-radius: 6px;
+  touch-action: manipulation;
+}
+.sk-route-next::after {
+  content: "";
+  display: block;
+  width: 1.45vw;
+  width: calc(var(--sk-u) * 1.45);
+  height: 1.45vw;
+  height: calc(var(--sk-u) * 1.45);
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: translateY(-20%) rotate(45deg);
+}
+.sk-route-hero a:focus-visible {
+  outline: 3px solid #161616;
+  outline-offset: 4px;
+}
+.sk-route-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+@media (orientation: portrait) {
+  .sk-route-hero {
+    --sk-u: min(1vw, calc(var(--sk-vh) * .5625));
+    align-items: flex-start;
+  }
+  .sk-route-stage {
+    width: 100vw;
+    height: 177.777778vw;
+    max-width: 56.25vh;
+    max-height: 100vh;
+    width: calc(var(--sk-u) * 100);
+    height: calc(var(--sk-u) * 177.777778);
+  }
+  .sk-route-hero .sk-route-brand {
+    top: 4.1%;
+    right: 5.3%;
+    font-size: 10vw;
+    font-size: calc(var(--sk-u) * 10);
+  }
+  .sk-route-badge {
+    left: 5.45%;
+    top: 4.75%;
+    width: 14.1%;
+    height: 7.8%;
+    font-size: 4.75vw;
+    font-size: calc(var(--sk-u) * 4.75);
+  }
+  .sk-route-art {
+    left: 0;
+    top: 14%;
+    width: 100%;
+    height: 50%;
+  }
+  .sk-route-art img {
+    width: 100%;
+    left: 0;
+    top: -28%;
+  }
+  .sk-route-hero .sk-route-title {
+    left: 5.55%;
+    top: 66.6%;
+    width: 90%;
+    font-size: 12.9vw;
+    font-size: calc(var(--sk-u) * 12.9);
+    line-height: .92;
+    letter-spacing: -.038em;
+  }
+  .sk-route-hero .sk-route-description {
+    left: 5.9%;
+    top: 82%;
+    width: 90%;
+    font-size: 6.05vw;
+    font-size: calc(var(--sk-u) * 6.05);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -.025em;
+  }
+  .sk-route-hero .sk-route-connect {
+    left: 7.5%;
+    top: 26.625%;
+    width: 43.2%;
+    height: 4.95%;
+    min-height: 44px;
+    transform: translateY(-50%);
+  }
+  .sk-route-hero .sk-route-next { bottom: 2.2%; }
+  .sk-route-next::after {
+    width: 3.05vw;
+    width: calc(var(--sk-u) * 3.05);
+    height: 3.05vw;
+    height: calc(var(--sk-u) * 3.05);
+    border-width: 2.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
