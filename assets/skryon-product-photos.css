@@ -1,0 +1,87 @@
+/* Photorealistic product illustrations on the existing white landing page.
+   Only the three device illustrations are affected. */
+.sk-love .sk-product-photo {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  max-width:100%;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 1.5%,#000 98.5%,transparent),linear-gradient(to bottom,transparent,#000 2%,#000 98%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 1.5%,#000 98.5%,transparent),linear-gradient(to bottom,transparent,#000 2%,#000 98%,transparent);
+  mask-composite:intersect;
+}
+.sk-love .sk-everywhere .sk-device-stage--photo {
+  position:relative !important;
+  display:block !important;
+  width:min(940px,100%) !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  margin:30px auto 0 !important;
+  padding:0 !important;
+  transform:none !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.sk-love .sk-tv .sk-tv-photo {
+  display:block;
+  position:relative;
+  grid-column:2;
+  grid-row:1;
+  width:100%;
+  max-width:720px;
+  min-width:0;
+  margin:0 auto;
+  padding:0;
+  align-self:center;
+  justify-self:center;
+}
+.sk-love .sk-story .sk-story__phone-wrap--photo {
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  transform:none !important;
+}
+.sk-love .sk-story__phone-wrap--photo .sk-product-photo {
+  max-width:440px;
+  margin:auto;
+}
+@media (max-width:900px) {
+  .sk-love .sk-tv .sk-tv__card {
+    display:block !important;
+    min-height:0 !important;
+    height:auto !important;
+    padding-bottom:0 !important;
+  }
+  .sk-love .sk-tv .sk-tv-photo {
+    width:100%;
+    margin:24px auto 0;
+  }
+  .sk-love .sk-story .sk-story__phone-wrap--photo {
+    order:2;
+  }
+  .sk-love .sk-story__phone-wrap--photo .sk-product-photo {
+    max-width:min(360px,100%);
+  }
+}
+@media (max-width:720px) {
+  .sk-love .sk-everywhere .sk-device-stage--photo {
+    margin-top:20px !important;
+  }
+  .sk-love .sk-story__phone-wrap--photo .sk-product-photo {
+    max-width:min(320px,100%);
+  }
+  .sk-love .sk-tv .sk-tv-photo {
+    margin-top:20px;
+  }
+}
