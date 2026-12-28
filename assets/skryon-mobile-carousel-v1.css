@@ -1,0 +1,104 @@
+/* SKRYON_MOBILE_TARIFF_CAROUSEL_V1: native swipe and tactile focus, 600px and below. */
+@media (max-width:600px){
+  .sk-pricing__cards{
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:nowrap !important;
+    align-items:stretch !important;
+    gap:14px !important;
+    width:calc(100% + 18px) !important;
+    max-width:none !important;
+    padding:0 54px 6px 0 !important;
+    margin:0 !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    box-sizing:border-box !important;
+    scroll-snap-type:x mandatory !important;
+    scroll-behavior:smooth;
+    scroll-padding-left:0;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    touch-action:pan-x pan-y;
+  }
+  .sk-pricing__cards::-webkit-scrollbar{display:none}
+  .sk-pricing__cards>.sk-price-card{
+    flex:0 0 calc(100vw - 72px) !important;
+    width:calc(100vw - 72px) !important;
+    min-width:0 !important;
+    max-width:none !important;
+    scroll-snap-align:start;
+    scroll-snap-stop:always;
+  }
+  .sk-pricing__cards:focus-visible{
+    outline:2px solid #176b43;
+    outline-offset:5px;
+    border-radius:16px;
+  }
+  .sk-pricing__pager{
+    display:flex !important;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin-top:15px;
+    padding-bottom:2px;
+    user-select:none;
+  }
+  .sk-pricing__count{
+    font-size:11px;
+    font-weight:650;
+    line-height:1;
+    letter-spacing:.08em;
+    font-variant-numeric:tabular-nums;
+    color:#176b43;
+  }
+  .sk-pricing__count-total{
+    color:#949994;
+    font-weight:450;
+  }
+  .sk-pricing__pager-controls{
+    display:flex;
+    align-items:center;
+    gap:5px;
+  }
+  .sk-pricing__page{
+    display:flex;
+    width:28px;
+    height:24px;
+    border:0;
+    padding:0 3px;
+    margin:0;
+    align-items:center;
+    justify-content:center;
+    background:transparent;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .sk-pricing__page::before{
+    content:'';
+    width:21px;
+    height:2px;
+    border-radius:9px;
+    background:#d5dcd6;
+    transition:background-color .18s ease;
+  }
+  .sk-pricing__page[aria-current="true"]::before{
+    background:#176b43;
+  }
+  .sk-pricing__page:focus-visible{
+    outline:2px solid #176b43;
+    outline-offset:1px;
+    border-radius:6px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .sk-pricing__cards{scroll-behavior:auto !important}
+    .sk-pricing__page::before{transition:none}
+  }
+}
+@media (min-width:601px){
+  .sk-pricing__pager{display:none !important}
+}
+@media (max-width:350px){
+  .sk-pricing__cards>.sk-price-card h3{font-size:18px !important}
+  .sk-pricing__cards>.sk-price-card .sk-price-card__price{font-size:30px !important}
+}

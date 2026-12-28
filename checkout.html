@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script>if(location.hostname === "www.skryon.ru"){location.replace("https://skryon.ru"+location.pathname+location.search+location.hash);}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Оформление подписки</title>
+
+  <style>
+    :root {
+      --page-bg: #050505;
+      --checkout-bg: #99ddb8;
+      --ink: #07120c;
+      --muted: #3d5846;
+      --accent: #173c2a;
+      --accent-hover: #205e3e;
+      --surface: #ffffff;
+      --line: rgba(23, 60, 42, 0.18);
+      --line-strong: rgba(23, 60, 42, 0.34);
+      --error: #6d1616;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      min-height: 100%;
+      background: var(--page-bg);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--page-bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    button,
+    input {
+      font: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .page {
+      min-height: 100vh;
+      min-height: 100svh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: flex-end;
+      background: var(--page-bg);
+    }
+
+    .checkout {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      min-height: 100svh;
+      min-height: 100dvh;
+      padding: 44px 28px 40px;
+      background: var(--checkout-bg);
+      color: var(--ink);
+    }
+
+    .checkout::before {
+      content: "";
+      display: block;
+      height: 1px;
+      margin-bottom: 18px;
+      background: var(--line);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 36px;
+      line-height: 0.95;
+      font-weight: 900;
+      letter-spacing: -1.4px;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      max-width: 360px;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .section-label {
+      margin-bottom: 10px;
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: var(--ink);
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      padding: 6px;
+      margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid var(--line);
+    }
+
+    .mode-btn {
+      min-height: 48px;
+      padding: 12px 10px;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: center;
+      touch-action: manipulation;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .mode-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.32); }
+
+    .code-panel {
+      display: none;
+      margin-bottom: 20px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.34);
+      border: 1px solid var(--line);
+    }
+
+    .code-panel.active { display: block; }
+
+    .code-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+    }
+
+    .code-input {
+      min-width: 0;
+      height: 46px;
+      padding: 0 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1;
+      font-weight: 800;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    .code-input::placeholder { color: rgba(7, 18, 12, 0.42); text-transform: none; }
+
+    .find-btn {
+      height: 46px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 0;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .find-btn:disabled { opacity: .65; cursor: wait; }
+
+    .code-info {
+      min-height: 18px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .code-info.error { color: var(--error); }
+    .code-info.ok { color: var(--accent); }
+
+    .plans {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .plan {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 0;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .plan:hover { border-color: var(--line-strong); }
+
+    .plan input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .plan-name {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 18px;
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+
+    .plan-meta {
+      display: block;
+      font-size: 12px;
+      line-height: 1.2;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .plan-price {
+      font-size: 23px;
+      line-height: 1;
+      font-weight: 900;
+      white-space: nowrap;
+      letter-spacing: -0.6px;
+    }
+
+    .plan-price small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0;
+      text-align: right;
+    }
+
+    .plan.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .plan.active .plan-meta,
+    .plan.active .plan-price small { color: rgba(255, 255, 255, 0.74); }
+
+    .month-picker {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      min-height: 76px;
+      margin-bottom: 20px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid var(--line-strong);
+      border-bottom: 2px solid var(--accent);
+      color: var(--ink);
+    }
+
+    .month-title {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 18px;
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+
+    .month-hint {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .month-control {
+      display: grid;
+      grid-template-columns: 40px 64px 40px;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .month-step {
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 21px;
+      line-height: 1;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .month-step:disabled { opacity: .42; cursor: not-allowed; }
+
+    .month-input {
+      width: 64px;
+      height: 40px;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 900;
+      text-align: center;
+      outline: none;
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+
+    .month-input::-webkit-outer-spin-button,
+    .month-input::-webkit-inner-spin-button {
+      margin: 0;
+      -webkit-appearance: none;
+    }
+
+    .summary {
+      margin-bottom: 18px;
+      padding: 16px 0 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .summary-label {
+      margin-bottom: 11px;
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .summary-row strong {
+      color: var(--ink);
+      font-weight: 900;
+      text-align: right;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      padding-top: 16px;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .summary-total strong {
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.9px;
+    }
+
+    .cta {
+      width: 100%;
+      min-height: 56px;
+      padding: 18px;
+      border: none;
+      border-radius: 0;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 16px;
+      line-height: 1;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .cta:hover,
+    .find-btn:hover,
+    .month-step:hover:not(:disabled) { background: var(--accent-hover); }
+    .cta:disabled { opacity: .65; cursor: wait; }
+
+    .trust {
+      margin: 12px 0 0;
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .mode-btn:focus-visible,
+    .plan:focus-within,
+    .cta:focus-visible,
+    .find-btn:focus-visible,
+    .code-input:focus-visible,
+    .month-step:focus-visible,
+    .month-input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 640px) {
+      html,
+      body {
+        width: 100%;
+        overflow-x: hidden;
+        background: var(--checkout-bg);
+      }
+
+      .page {
+        display: block;
+        min-height: 100svh;
+        min-height: 100dvh;
+        background: var(--checkout-bg);
+      }
+
+      .checkout {
+        max-width: none;
+        min-height: 100svh;
+        min-height: 100dvh;
+        padding:
+          calc(22px + env(safe-area-inset-top))
+          clamp(16px, 5vw, 22px)
+          calc(22px + env(safe-area-inset-bottom));
+      }
+
+      .checkout::before { margin-bottom: 12px; }
+      h1 { margin-bottom: 8px; font-size: clamp(32px, 9.4vw, 42px); line-height: 0.92; letter-spacing: -1.8px; }
+      .subtitle { max-width: none; margin-bottom: 18px; font-size: clamp(13px, 3.7vw, 15px); line-height: 1.32; }
+      .section-label { margin-bottom: 8px; font-size: 10.5px; letter-spacing: 0.55px; }
+      .mode-tabs { gap: 6px; margin-bottom: 16px; }
+      .mode-btn { min-height: 42px; padding: 9px 8px; font-size: clamp(12px, 3.4vw, 14px); }
+      .code-panel { margin-bottom: 16px; padding: 12px; }
+      .code-row { grid-template-columns: 1fr; }
+      .code-input,
+      .find-btn { height: 44px; }
+      .plans { gap: 8px; margin-bottom: 16px; }
+      .plan { min-height: 64px; padding: 13px 12px; gap: 10px; }
+      .plan:active { transform: scale(0.992); }
+      .plan-name { margin-bottom: 4px; font-size: clamp(16px, 4.4vw, 18px); }
+      .plan-meta { font-size: clamp(10px, 3vw, 12px); }
+      .plan-price { font-size: clamp(18px, 5.2vw, 23px); letter-spacing: -0.8px; }
+      .plan-price small { font-size: 9px; }
+      .month-picker { min-height: 70px; margin-bottom: 16px; padding: 13px 12px; gap: 10px; }
+      .month-title { margin-bottom: 4px; font-size: clamp(16px, 4.4vw, 18px); }
+      .month-hint { font-size: clamp(10px, 3vw, 12px); }
+      .month-control { grid-template-columns: 38px 58px 38px; gap: 5px; }
+      .month-step { width: 38px; height: 38px; font-size: 20px; }
+      .month-input { width: 58px; height: 38px; font-size: 19px; }
+      .summary { margin-bottom: 14px; padding-top: 14px; }
+      .summary-label { margin-bottom: 8px; font-size: 10px; }
+      .summary-row { padding: 7px 0; gap: 12px; font-size: clamp(12px, 3.5vw, 14px); }
+      .summary-total { padding-top: 13px; font-size: 14px; }
+      .summary-total strong { font-size: clamp(25px, 7vw, 32px); }
+      .cta { min-height: 54px; padding: 17px 18px; font-size: 16px; }
+      .trust { margin-top: 10px; padding-bottom: 4px; font-size: 11px; }
+    }
+
+    @media (max-width: 380px) {
+      .checkout { padding-left: 16px; padding-right: 16px; }
+      .plan { grid-template-columns: 1fr; gap: 8px; }
+      .plan-price { justify-self: start; }
+      .plan-price small { text-align: left; }
+      .month-picker { grid-template-columns: 1fr; }
+      .month-control { justify-content: start; }
+    }
+  </style>
+
+
+
+
+<style>
+/* SKRYON_CHECKOUT_MINIMAL_MASTER */
+
+html,
+body {
+  margin: 0 !important;
+  min-height: 100% !important;
+  background: #ffffff !important;
+  color: #090909 !important;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif !important;
+}
+
+body.sk-minimal-ready {
+  background: #fff !important;
+}
+
+/*
+  После построения нового интерфейса старый DOM остаётся
+  работать под капотом, но визуально скрывается.
+*/
+body.sk-minimal-ready > *:not(.sk-minimal-checkout):not(script):not(style) {
+  display: none !important;
+}
+
+.sk-minimal-checkout {
+  width: min(100%, 760px);
+  min-height: 100vh;
+
+  margin: 0 auto;
+  padding:
+    max(34px, env(safe-area-inset-top))
+    22px
+    max(42px, env(safe-area-inset-bottom));
+
+  box-sizing: border-box;
+
+  background: #fff;
+  color: #090909;
+}
+
+
+/* ============================================================
+   TITLE
+   ============================================================ */
+
+.sk-head {
+  margin-bottom: 34px;
+}
+
+.sk-title {
+  margin: 0 0 9px;
+
+  font-size: clamp(43px, 11vw, 62px);
+  font-weight: 650;
+  line-height: .96;
+  letter-spacing: -.055em;
+}
+
+.sk-subtitle {
+  margin: 0;
+
+  color: #777b7f;
+
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+
+/* ============================================================
+   SECTION
+   ============================================================ */
+
+.sk-section {
+  margin-bottom: 31px;
+}
+
+.sk-section-title {
+  margin: 0 0 13px;
+
+  color: #111;
+
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+
+/* ============================================================
+   PLANS
+   ============================================================ */
+
+.sk-plan {
+  display: grid;
+  grid-template-columns: 26px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 15px;
+
+  min-height: 91px;
+
+  margin-bottom: 11px;
+  padding: 16px 18px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #dedede;
+  border-radius: 13px;
+
+  background: #fff;
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sk-plan.selected {
+  padding: 15px 17px;
+
+  border: 2px solid #090909;
+}
+
+.sk-radio {
+  position: relative;
+
+  width: 22px;
+  height: 22px;
+
+  border: 2px solid #9a9da0;
+  border-radius: 50%;
+}
+
+.sk-plan.selected .sk-radio {
+  border-color: #090909;
+  background: #090909;
+}
+
+.sk-plan.selected .sk-radio::after {
+  content: "";
+
+  position: absolute;
+  left: 50%;
+  top: 50%;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #fff;
+
+  transform: translate(-50%, -50%);
+}
+
+.sk-plan-name {
+  display: block;
+
+  color: #090909;
+
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.sk-plan-users {
+  display: block;
+
+  margin-top: 6px;
+
+  color: #7b7e82;
+
+  font-size: 14px;
+}
+
+.sk-plan-price {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sk-plan-price strong {
+  display: block;
+
+  color: #090909;
+
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.sk-plan-price span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #7b7e82;
+
+  font-size: 12px;
+}
+
+
+/* ============================================================
+   DURATION
+   ============================================================ */
+
+.sk-duration {
+  position: relative;
+}
+
+.sk-duration select {
+  width: 100%;
+  height: 62px;
+
+  padding: 0 50px 0 0;
+
+  border: 0;
+  border-bottom: 1px solid #bfc2c4;
+  border-radius: 0;
+
+  outline: none;
+
+  background: #fff;
+
+  color: #090909;
+
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.sk-duration::after {
+  content: "";
+
+  position: absolute;
+  right: 9px;
+  top: 22px;
+
+  width: 10px;
+  height: 10px;
+
+  border-right: 2px solid #090909;
+  border-bottom: 2px solid #090909;
+
+  transform: rotate(45deg);
+
+  pointer-events: none;
+}
+
+
+/* ============================================================
+   EMAIL
+   ============================================================ */
+
+.sk-email {
+  position: relative;
+}
+
+.sk-email input {
+  width: 100%;
+  height: 64px;
+
+  box-sizing: border-box;
+
+  padding: 0 18px 0 55px;
+
+  border: 1px solid #d8d8d8;
+  border-radius: 13px;
+
+  outline: none;
+
+  background: #fff;
+  color: #111;
+
+  font: inherit;
+  font-size: 16px;
+}
+
+.sk-email input::placeholder {
+  color: #a3a5a8;
+}
+
+.sk-email input:focus {
+  border-color: #111;
+
+  box-shadow: 0 0 0 1px #111;
+}
+
+.sk-mail-icon {
+  position: absolute;
+
+  left: 18px;
+  top: 50%;
+
+  width: 22px;
+  height: 17px;
+
+  border: 2px solid #111;
+  border-radius: 3px;
+
+  transform: translateY(-50%);
+
+  pointer-events: none;
+}
+
+.sk-mail-icon::after {
+  content: "";
+
+  position: absolute;
+
+  left: 3px;
+  top: 0;
+
+  width: 12px;
+  height: 8px;
+
+  border-left: 2px solid #111;
+  border-bottom: 2px solid #111;
+
+  transform: rotate(-45deg);
+}
+
+.sk-email-help {
+  margin: 9px 1px 0;
+
+  color: #85888c;
+
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+
+/* ============================================================
+   TOTAL
+   ============================================================ */
+
+.sk-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 86px;
+
+  margin-top: 31px;
+  padding: 0 20px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #dedede;
+  border-radius: 13px;
+
+  background: #fff;
+}
+
+.sk-total-label {
+  color: #111;
+
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.sk-total-price {
+  color: #090909;
+
+  font-size: 31px;
+  font-weight: 720;
+  letter-spacing: -.03em;
+
+  white-space: nowrap;
+}
+
+
+/* ============================================================
+   INFO
+   ============================================================ */
+
+.sk-status {
+  margin: 16px 2px 20px;
+
+  color: #7f8285;
+
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+
+/* ============================================================
+   PAYMENT BUTTON
+   ============================================================ */
+
+.sk-pay {
+  position: relative;
+
+  width: 100%;
+  min-height: 64px;
+
+  padding: 0 58px 0 20px;
+
+  border: 0;
+  border-radius: 13px;
+
+  background: #090909;
+  color: #fff;
+
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.sk-pay::after {
+  content: "→";
+
+  position: absolute;
+
+  right: 25px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  font-size: 24px;
+  font-weight: 300;
+}
+
+.sk-pay:disabled {
+  background: #6c6c6c;
+
+  cursor: default;
+}
+
+.sk-pay:disabled::after {
+  display: none;
+}
+
+
+/* ============================================================
+   SECURITY
+   ============================================================ */
+
+.sk-security {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-top: 17px;
+
+  color: #929599;
+
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.sk-lock {
+  position: relative;
+
+  width: 10px;
+  height: 9px;
+
+  margin-top: 4px;
+
+  border-radius: 2px;
+
+  background: #929599;
+}
+
+.sk-lock::before {
+  content: "";
+
+  position: absolute;
+
+  left: 2px;
+  top: -6px;
+
+  width: 6px;
+  height: 7px;
+
+  box-sizing: border-box;
+
+  border: 2px solid #929599;
+  border-bottom: 0;
+
+  border-radius: 6px 6px 0 0;
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 720px) {
+
+  .sk-minimal-checkout {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .sk-title {
+    font-size: 44px;
+  }
+
+  .sk-plan {
+    min-height: 86px;
+
+    padding: 14px 15px;
+
+    gap: 13px;
+  }
+
+  .sk-plan.selected {
+    padding: 13px 14px;
+  }
+
+  .sk-plan-name {
+    font-size: 18px;
+  }
+
+  .sk-plan-price strong {
+    font-size: 19px;
+  }
+
+}
+</style>
+
+
+<style id="privacy-consent-css">
+.privacy-consent{
+  margin:28px 0 30px;
+}
+
+.privacy-consent-row{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  color:#777b78;
+  font-size:14px;
+  line-height:1.55;
+  cursor:pointer;
+}
+
+.privacy-consent-row input{
+  appearance:none;
+  -webkit-appearance:none;
+  width:22px;
+  height:22px;
+  min-width:22px;
+  margin:1px 0 0;
+  border:2px solid #a8aca9;
+  border-radius:6px;
+  background:#fff;
+  cursor:pointer;
+  position:relative;
+}
+
+.privacy-consent-row input:checked{
+  background:#111312;
+  border-color:#111312;
+}
+
+.privacy-consent-row input:checked::after{
+  content:"";
+  position:absolute;
+  left:6px;
+  top:2px;
+  width:6px;
+  height:11px;
+  border:solid #fff;
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg);
+}
+
+.privacy-consent-row a{
+  color:#111312;
+  text-decoration:none;
+  border-bottom:1px solid #b8bbb9;
+}
+
+.privacy-consent-row a:hover{
+  border-bottom-color:#111312;
+}
+
+@media(max-width:600px){
+  .privacy-consent{
+    margin:24px 0 28px;
+  }
+
+  .privacy-consent-row{
+    font-size:13px;
+    gap:12px;
+  }
+
+  .privacy-consent-row input{
+    width:21px;
+    height:21px;
+    min-width:21px;
+  }
+}
+</style>
+
+
+
+
+
+<style id="skryon-consent-static-css">
+.skryon-consent-static{
+  margin:24px 2px 30px;
+}
+
+.skryon-consent-static label{
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  color:#777c79;
+  font-size:14px;
+  line-height:1.55;
+  cursor:pointer;
+}
+
+.skryon-consent-static input{
+  appearance:none;
+  -webkit-appearance:none;
+  width:22px;
+  height:22px;
+  min-width:22px;
+  margin:1px 0 0;
+  border:2px solid #a7aba8;
+  border-radius:6px;
+  background:#fff;
+  position:relative;
+  cursor:pointer;
+}
+
+.skryon-consent-static input:checked{
+  background:#111312;
+  border-color:#111312;
+}
+
+.skryon-consent-static input:checked::after{
+  content:"";
+  position:absolute;
+  left:6px;
+  top:2px;
+  width:6px;
+  height:11px;
+  border:solid #fff;
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg);
+}
+
+.skryon-consent-static a{
+  color:#111312;
+  text-decoration:none;
+  border-bottom:1px solid #b7bbb8;
+}
+
+@media(max-width:600px){
+  .skryon-consent-static{
+    margin:22px 2px 28px;
+  }
+
+  .skryon-consent-static label{
+    font-size:13px;
+    gap:12px;
+  }
+}
+</style>
+
+</head>
+
+<body>
+  <main class="page">
+    <section class="checkout" aria-labelledby="checkoutTitle">
+      <h1 id="checkoutTitle">Оформление</h1>
+      <p class="subtitle" id="subtitle">Купите новый код или продлите уже существующий.</p>
+
+      <div class="section-label">Действие</div>
+      <div class="mode-tabs" role="tablist" aria-label="Действие с кодом">
+        <button class="mode-btn active" type="button" data-mode="new" aria-selected="true">Купить код</button>
+        <button class="mode-btn" type="button" data-mode="renew" aria-selected="false">Продлить код</button>
+      </div>
+
+      <div class="code-panel" id="codePanel">
+        <div class="section-label">Найти код</div>
+        <div class="code-row">
+          <input class="code-input" id="renewCode" type="text" inputmode="latin" autocomplete="off" placeholder="Введите код доступа" />
+          <button class="find-btn" type="button" id="findCodeButton">Найти</button>
+        </div>
+        <p class="code-info" id="codeInfo">Введите действующий код, который нужно продлить.</p>
+      </div>
+
+      <div class="section-label">Тариф</div>
+      <div class="plans" id="plans"></div>
+
+      <div class="section-label">Срок</div>
+      <div class="month-picker" aria-label="Количество месяцев">
+        <div>
+          <span class="month-title">Количество месяцев</span>
+          <span class="month-hint" id="monthHint">30 дней доступа</span>
+        </div>
+        <div class="month-control">
+          <button class="month-step" type="button" id="monthMinus" aria-label="Уменьшить срок">−</button>
+          <input class="month-input" id="monthInput" type="number" inputmode="numeric" min="1" max="12" step="1" value="1" aria-label="Количество месяцев" />
+          <button class="month-step" type="button" id="monthPlus" aria-label="Увеличить срок">+</button>
+        </div>
+      </div>
+
+      <section class="summary" aria-label="Итого">
+        <div class="summary-label">Итого</div>
+
+        <div class="summary-row">
+          <span>Действие</span>
+          <strong id="selectedAction">Новый код</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Тариф</span>
+          <strong id="selectedPlan">Личный</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Срок</span>
+          <strong id="selectedDuration">1 месяц</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Пользователей</span>
+          <strong id="selectedUsers">1 пользователь</strong>
+        </div>
+
+        <div class="summary-total">
+          
+<span>К оплате</span>
+          <strong id="selectedPrice">200 ₽</strong>
+        </div>
+      </section>
+
+      <button class="cta" type="button" id="payButton">Купить код</button>
+      <p class="trust">Защищённая страница оплаты. Данные карты не храним.</p>
+      <div class="sr-only" id="planStatus" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  
+<script>
+/* SKRYON_CHECKOUT_MINIMAL_MASTER_JS */
+document.addEventListener('DOMContentLoaded', function () {
+
+  const clean = el =>
+    (el?.textContent || '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+  /*
+    --------------------------------------------------------
+    СОХРАНЯЕМ ОРИГИНАЛЬНЫЕ ЭЛЕМЕНТЫ ДЛЯ ЛОГИКИ
+    --------------------------------------------------------
+  */
+
+  const plansData = [
+    {
+      name: 'Личный',
+      users: '1 пользователь',
+      price: '200 ₽'
+    },
+    {
+      name: 'Личный+',
+      users: '2 пользователя',
+      price: '269 ₽'
+    },
+    {
+      name: 'Семейный',
+      users: '5 пользователей',
+      price: '500 ₽'
+    }
+  ];
+
+  function findPlan(data) {
+
+    const clickable = [
+      ...document.querySelectorAll(
+        'button,label,[role="radio"],[role="button"]'
+      )
+    ].find(el => {
+
+      const t = clean(el);
+
+      return (
+        t.includes(data.name) &&
+        t.includes(data.price.replace(' ₽',''))
+      );
+    });
+
+    if (clickable) {
+      return clickable;
+    }
+
+    const textNode = [
+      ...document.querySelectorAll('*')
+    ].find(el =>
+      clean(el) === data.name
+    );
+
+    if (!textNode) {
+      return null;
+    }
+
+    let node = textNode;
+
+    for (
+      let i = 0;
+      i < 6 && node;
+      i++, node = node.parentElement
+    ) {
+
+      const t = clean(node);
+
+      if (
+        t.includes(
+          data.price.replace(' ₽','')
+        )
+      ) {
+        return node;
+      }
+    }
+
+    return null;
+  }
+
+  const originalPlans =
+    plansData.map(findPlan);
+
+
+  /*
+    --------------------------------------------------------
+    СРОК
+    --------------------------------------------------------
+  */
+
+  const periodLabels = [
+    '1 месяц',
+    '3 месяца',
+    '6 месяцев',
+    '12 месяцев'
+  ];
+
+  function findPeriod(label) {
+
+    const exact = [
+      ...document.querySelectorAll(
+        'button,label,[role="radio"],[role="button"]'
+      )
+    ].find(el =>
+      clean(el).toLowerCase() ===
+      label.toLowerCase()
+    );
+
+    if (exact) {
+      return exact;
+    }
+
+    const textNode = [
+      ...document.querySelectorAll('*')
+    ].find(el =>
+      clean(el).toLowerCase() ===
+      label.toLowerCase()
+    );
+
+    if (!textNode) {
+      return null;
+    }
+
+    return (
+      textNode.closest(
+        'button,label,[role="radio"],[role="button"]'
+      ) ||
+      textNode
+    );
+  }
+
+  const originalPeriods =
+    periodLabels.map(findPeriod);
+
+
+  /*
+    --------------------------------------------------------
+    ОРИГИНАЛЬНАЯ КНОПКА ОПЛАТЫ
+    --------------------------------------------------------
+  */
+
+  const originalPayButton = [
+    ...document.querySelectorAll('button,a')
+  ].find(el => {
+
+    const t =
+      clean(el).toLowerCase();
+
+    return (
+      t.includes('оплат') &&
+      !t.includes('защищ')
+    );
+  });
+
+
+  /*
+    --------------------------------------------------------
+    ОРИГИНАЛЬНЫЙ ИТОГ
+    --------------------------------------------------------
+  */
+
+  const possibleSummaryNodes =
+    [...document.querySelectorAll(
+      'section,article,div'
+    )]
+    .filter(el => {
+
+      const t = clean(el);
+
+      return (
+        t.includes('К оплате') &&
+        t.includes('₽') &&
+        t.length < 700
+      );
+    })
+    .sort(
+      (a,b) =>
+        clean(a).length -
+        clean(b).length
+    );
+
+  const originalSummary =
+    possibleSummaryNodes[0] || null;
+
+
+  /*
+    --------------------------------------------------------
+    STATE
+    --------------------------------------------------------
+  */
+
+  function isSelected(el) {
+
+    if (!el) {
+      return false;
+    }
+
+    return el.matches(
+      '.active,' +
+      '.selected,' +
+      '[aria-checked="true"],' +
+      '[aria-selected="true"],' +
+      '[aria-pressed="true"]'
+    );
+  }
+
+  let currentPlan =
+    originalPlans.findIndex(isSelected);
+
+  if (currentPlan < 0) {
+    currentPlan = 0;
+  }
+
+  let currentPeriod =
+    originalPeriods.findIndex(isSelected);
+
+  if (currentPeriod < 0) {
+    currentPeriod = 0;
+  }
+
+
+  /*
+    --------------------------------------------------------
+    BUILD
+    --------------------------------------------------------
+  */
+
+  const app =
+    document.createElement('main');
+
+  app.className =
+    'sk-minimal-checkout';
+
+  app.innerHTML = `
+    <div class="sk-head">
+
+      <h1 class="sk-title">
+        Оформление
+      </h1>
+
+      <p class="sk-subtitle">
+        Выберите тариф, срок и укажите почту.
+      </p>
+
+    </div>
+
+
+    <section class="sk-section">
+
+      <h2 class="sk-section-title">
+        Тариф
+      </h2>
+
+      <div id="sk-plans"></div>
+
+    </section>
+
+
+    <section class="sk-section">
+
+      <h2 class="sk-section-title">
+        Срок
+      </h2>
+
+      <div class="sk-duration">
+
+        <select
+          id="sk-duration"
+          aria-label="Срок подписки"
+        >
+          <option value="0">1 месяц</option>
+          <option value="1">3 месяца</option>
+          <option value="2">6 месяцев</option>
+          <option value="3">12 месяцев</option>
+        </select>
+
+      </div>
+
+    </section>
+
+
+    <section class="sk-section">
+
+      
+
+      <div class="sk-email">
+
+        <span class="sk-mail-icon"></span>
+
+        <input
+          id="sk-email"
+          type="email"
+          name="email"
+          inputmode="email"
+          autocomplete="off"
+          placeholder="example@mail.ru"
+        >
+
+      </div>
+
+      <div class="sk-email-help">
+        На эту почту будет отправлен код активации
+        и информация о заказе.
+      </div>
+
+<div
+  id="skryonConsentStatic"
+  class="skryon-consent-static"
+>
+  <label>
+    <input
+      type="checkbox"
+      id="pdConsent"
+      name="personal_data_consent"
+      value="yes"
+      required
+    >
+
+    <span>
+      Я даю
+      <a
+        href="/personal-data-consent.html"
+        target="_blank"
+        rel="noopener noreferrer"
+      >согласие на обработку персональных данных</a>
+      и ознакомился с
+      <a
+        href="/privacy.html"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Политикой конфиденциальности</a>.
+    </span>
+  </label>
+</div>
+
+
+
+
+
+    </section>
+
+
+    <div class="sk-total">
+
+      <span class="sk-total-label">
+        К оплате
+      </span>
+
+      <span
+        class="sk-total-price"
+        id="sk-total-price"
+      >
+        200 ₽
+      </span>
+
+    </div>
+
+
+    <div
+      class="sk-status"
+      id="sk-status"
+    ></div>
+
+
+    <button
+      class="sk-pay"
+      id="sk-pay"
+      type="button"
+    >
+      Перейти к оплате
+    </button>
+
+
+    <div class="sk-security">
+
+      <span class="sk-lock"></span>
+
+      <span>
+        Безопасная оплата. Данные карты не храним.
+      </span>
+
+    </div>
+  `;
+
+  document.body.insertBefore(
+    app,
+    document.body.firstChild
+  );
+
+  document.body.classList.add(
+    'sk-minimal-ready'
+  );
+
+
+  /*
+    --------------------------------------------------------
+    PLANS UI
+    --------------------------------------------------------
+  */
+
+  const plansRoot =
+    app.querySelector('#sk-plans');
+
+  function renderPlans() {
+
+    plansRoot.innerHTML = '';
+
+    plansData.forEach(
+      (data,index) => {
+
+        const row =
+          document.createElement('div');
+
+        row.className =
+          'sk-plan' +
+          (
+            index === currentPlan
+              ? ' selected'
+              : ''
+          );
+
+        row.innerHTML = `
+          <span class="sk-radio"></span>
+
+          <span>
+            <span class="sk-plan-name">
+              ${data.name}
+            </span>
+
+            <span class="sk-plan-users">
+              ${data.users}
+            </span>
+          </span>
+
+          <span class="sk-plan-price">
+            <strong>
+              ${data.price}
+            </strong>
+
+            <span>
+              в месяц
+            </span>
+          </span>
+        `;
+
+        row.addEventListener(
+          'click',
+          function () {
+
+            currentPlan = index;
+
+            if (originalPlans[index]) {
+              originalPlans[index].click();
+            }
+
+            renderPlans();
+
+            setTimeout(
+              updateTotal,
+              30
+            );
+          }
+        );
+
+        plansRoot.appendChild(row);
+      }
+    );
+  }
+
+
+  /*
+    --------------------------------------------------------
+    DURATION
+    --------------------------------------------------------
+  */
+
+  const duration =
+    app.querySelector('#sk-duration');
+
+  duration.value =
+    String(currentPeriod);
+
+  duration.addEventListener(
+    'change',
+    function () {
+
+      currentPeriod =
+        Number(this.value);
+
+      if (
+        originalPeriods[currentPeriod]
+      ) {
+        originalPeriods[
+          currentPeriod
+        ].click();
+      }
+
+      setTimeout(
+        updateTotal,
+        30
+      );
+    }
+  );
+
+
+  /*
+    --------------------------------------------------------
+    EMAIL
+    --------------------------------------------------------
+  */
+
+  const email =
+    app.querySelector('#sk-email');
+
+  // Email always starts empty. Never restore a previous buyer's address.
+  sessionStorage.removeItem('skryon_checkout_email');
+
+  if (email) {
+    email.value = '';
+    email.setAttribute('autocomplete', 'off');
+  }
+
+
+  /*
+    --------------------------------------------------------
+    TOTAL
+    --------------------------------------------------------
+  */
+
+  const totalPrice =
+    app.querySelector(
+      '#sk-total-price'
+    );
+
+  function readOriginalTotal() {
+
+    if (!originalSummary) {
+      return null;
+    }
+
+    const matches = [
+      ...clean(originalSummary)
+        .matchAll(
+          /(\d[\d\s]*\s*₽)/g
+        )
+    ];
+
+    if (!matches.length) {
+      return null;
+    }
+
+    return matches[
+      matches.length - 1
+    ][1]
+      .replace(/\s+/g,' ')
+      .trim();
+  }
+
+  function fallbackTotal() {
+
+    const monthly = [
+      200,
+      269,
+      500
+    ][currentPlan];
+
+    const months = [
+      1,
+      3,
+      6,
+      12
+    ][currentPeriod];
+
+    return (
+      monthly * months
+    ) + ' ₽';
+  }
+
+  function updateTotal() {
+
+    totalPrice.textContent =
+      readOriginalTotal() ||
+      fallbackTotal();
+  }
+
+
+  /*
+    --------------------------------------------------------
+    PAYMENT
+    --------------------------------------------------------
+  */
+
+  const pay =
+    app.querySelector('#sk-pay');
+
+  const status =
+    app.querySelector('#sk-status');
+
+  function syncPayment() {
+
+    if (!originalPayButton) {
+
+      pay.disabled = true;
+
+      pay.textContent =
+        'Оплата подключается';
+
+      status.textContent =
+        'Оплата сейчас подключается. ' +
+        'Для ручной выдачи напишите в поддержку.';
+
+      return;
+    }
+
+    const disabled =
+      originalPayButton.disabled ||
+      originalPayButton.hasAttribute(
+        'disabled'
+      );
+
+    pay.disabled = disabled;
+
+    if (disabled) {
+
+      pay.textContent =
+        'Оплата подключается';
+
+      status.textContent =
+        'Оплата сейчас подключается. ' +
+        'Для ручной выдачи напишите в поддержку.';
+
+    } else {
+
+      pay.textContent =
+        'Перейти к оплате';
+
+      status.textContent = '';
+    }
+  }
+
+  pay.addEventListener(
+    'click',
+    function () {
+
+      if (pay.disabled) {
+        return;
+      }
+
+      originalPayButton?.click();
+    }
+  );
+
+
+  /*
+    --------------------------------------------------------
+    OBSERVE ORIGINAL UI
+    --------------------------------------------------------
+  */
+
+  if (originalSummary) {
+
+    new MutationObserver(
+      updateTotal
+    ).observe(
+      originalSummary,
+      {
+        subtree: true,
+        childList: true,
+        characterData: true
+      }
+    );
+  }
+
+  if (originalPayButton) {
+
+    new MutationObserver(
+      syncPayment
+    ).observe(
+      originalPayButton,
+      {
+        attributes: true,
+        childList: true,
+        characterData: true,
+        subtree: true
+      }
+    );
+  }
+
+
+  /*
+    --------------------------------------------------------
+    INITIAL
+    --------------------------------------------------------
+  */
+
+  renderPlans();
+  updateTotal();
+  syncPayment();
+
+});
+</script>
+
+
+
+
+
+
+
+
+<script id="SKRYON_YOOKASSA_CHECKOUT_V1">
+document.addEventListener('DOMContentLoaded', () => {
+  const oldPay = document.querySelector('#sk-pay');
+  const email = document.querySelector('#sk-email');
+  const duration = document.querySelector('#sk-duration');
+  const consent = document.querySelector('#pdConsent');
+  const status = document.querySelector('#sk-status');
+  const totalBox = document.querySelector('.sk-total');
+  let selectedMethod = 'sbp';
+
+  // SKRYON_RENEWAL_UI_WORKING_V1
+  // SKRYON_RENEW_DIRECT_V2
+  let checkoutMode = 'new';
+  const methodWrap = document.createElement('section');
+  methodWrap.id = 'sk-payment-methods';
+  methodWrap.innerHTML = `<h2 class="sk-pm-title">Способ оплаты</h2><div class="sk-pm-grid"><button type="button" class="sk-pm active" data-method="sbp">
+  <span class="sk-pm-icon sbp" style="width:48px;height:48px;min-width:48px;display:flex;align-items:center;justify-content:center;background:transparent;padding:0;overflow:visible">
+<img src="/assets/sbp-symbol.png?v=2"
+alt="СБП"
+style="width:44px;height:44px;object-fit:contain;display:block;transform:none">
+</span>
+  <span style="display:flex;align-items:center">
+    <b style="font-size:18px;line-height:1.1;margin:0">СБП</b>
+  </span>
+</button><button type="button" class="sk-pm" data-method="sberpay"><span class="sk-pm-icon sber" style="width:48px;height:48px;min-width:48px;display:flex;align-items:center;justify-content:center;background:transparent;padding:0;overflow:visible">
+<img src="data:image/png;base64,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" alt="SberPay" style="width:40px;height:40px;object-fit:contain;display:block;transform:none">
+</span><span><b>SberPay</b><small>Через СберБанк Онлайн</small></span></button><button type="button" class="sk-pm" data-method="card"><span class="sk-pm-icon card" style="width:48px;height:48px;min-width:48px;display:flex;align-items:center;justify-content:center;background:transparent;padding:0;overflow:visible">
+<svg viewBox="0 0 28 28" aria-hidden="true" style="width:37px;height:37px;display:block;transform:none">
+<rect x="4" y="7" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"></rect>
+<path d="M4 12h20" stroke="currentColor" stroke-width="2.5"></path>
+</svg>
+</span><span><b>Банковская карта</b><small>Visa, Mastercard, Мир</small></span></button></div>`;
+  const style=document.createElement('style'); style.textContent=`.sk-pm-title{font-size:18px;margin:0 0 12px}.sk-pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}.sk-pm{display:flex;align-items:center;gap:12px;min-height:70px;padding:12px 14px;border:1px solid #e2e4df;border-radius:16px;background:#fff;color:#171817;text-align:left;cursor:pointer}.sk-pm:hover{border-color:#aeb5ae}.sk-pm.active{border-color:#176b43;box-shadow:0 0 0 1px #176b43}.sk-pm-icon{width:52px;height:52px;border-radius:11px;display:grid;place-items:center;flex:0 0 36px;background:#f2f4f1;color:#176b43}.sk-pm-icon svg{width:25px;height:25px}.sk-pm b{display:block;font-size:14px}.sk-pm small{display:block;color:#777b77;font-size:11px;margin-top:3px;line-height:1.25}.sk-pm-icon.psb{color:#e5552f}.sk-pm-icon.card{color:#343734}@media(max-width:560px){.sk-pm-grid{grid-template-columns:1fr}.sk-pm{min-height:64px}}`; document.head.appendChild(style);
+  if(totalBox) totalBox.parentNode.insertBefore(methodWrap,totalBox);
+  methodWrap.querySelectorAll('.sk-pm').forEach(btn=>btn.addEventListener('click',()=>{selectedMethod=btn.dataset.method;methodWrap.querySelectorAll('.sk-pm').forEach(x=>x.classList.toggle('active',x===btn));}));
+  function selectedPaymentMethod(){ return selectedMethod; }
+
+
+  if (!oldPay || !email || !duration || !consent || !status) return;
+
+  // SKRYON_RENEWAL_UI_WORKING_V1
+  const renewStyle = document.createElement('style');
+
+  renewStyle.textContent = `
+    .sk-renew-ui{margin:0 0 22px}
+    .sk-renew-ui-title{font-size:18px;font-weight:700;margin:0 0 12px}
+    .sk-renew-ui-tabs{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:6px;
+      padding:4px;
+      background:#f1f3ef;
+      border-radius:16px;
+      margin-bottom:12px
+    }
+    .sk-renew-ui-tab{
+      min-height:48px;
+      border:0;
+      border-radius:12px;
+      background:transparent;
+      color:#666b66;
+      font:inherit;
+      font-weight:700;
+      cursor:pointer
+    }
+    .sk-renew-ui-tab.active{
+      background:#fff;
+      color:#176b43;
+      box-shadow:0 1px 5px rgba(0,0,0,.08)
+    }
+    .sk-renew-ui-panel{
+      padding:14px;
+      background:#fff;
+      border:1px solid #e2e4df;
+      border-radius:16px
+    }
+    .sk-renew-ui-row{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      gap:8px
+    }
+    #sk-renew-code-new{
+      width:100%;
+      height:50px;
+      box-sizing:border-box;
+      padding:0 14px;
+      border:1px solid #d9ddd7;
+      border-radius:13px;
+      background:#fff;
+      color:#171817;
+      font:inherit;
+      font-weight:600;
+      outline:none
+    }
+    #sk-renew-code-new:focus{
+      border-color:#176b43;
+      box-shadow:0 0 0 2px rgba(23,107,67,.10)
+    }
+    #sk-renew-check-new{
+      min-height:50px;
+      padding:0 17px;
+      border:0;
+      border-radius:13px;
+      background:#176b43;
+      color:#fff;
+      font:inherit;
+      font-weight:700;
+      cursor:pointer
+    }
+    #sk-renew-check-new:disabled{opacity:.6}
+    #sk-renew-info-new{
+      margin-top:9px;
+      min-height:18px;
+      font-size:12px;
+      line-height:1.45;
+      color:#687068
+    }
+    @media(max-width:560px){
+      .sk-renew-ui-row{grid-template-columns:1fr}
+    }
+  `;
+
+  document.head.appendChild(renewStyle);
+
+  const renewUI = document.createElement('section');
+  renewUI.className = 'sk-renew-ui';
+
+  renewUI.innerHTML = `
+    <div class="sk-renew-ui-title">Подписка</div>
+
+    <div class="sk-renew-ui-tabs">
+      <button type="button" class="sk-renew-ui-tab active" data-sk-mode="new">Новая подписка</button>
+      <button type="button" class="sk-renew-ui-tab" data-sk-mode="renew">Продлить подписку</button>
+    </div>
+
+    <div class="sk-renew-ui-panel" id="sk-renew-panel-new" hidden>
+      <input id="sk-renew-code-new" type="text" autocomplete="off" spellcheck="false" placeholder="Введите код Skryon">
+      <div id="sk-renew-info-new" aria-live="polite">Тариф определяется по вашему коду и при продлении не изменяется.</div>
+    </div>
+  `;
+
+  const emailBlock =
+    email.closest('.sk-email') ||
+    email.parentElement;
+
+  emailBlock.parentNode.insertBefore(
+    renewUI,
+    emailBlock
+  );
+
+  const renewPanel =
+    renewUI.querySelector('#sk-renew-panel-new');
+
+  const renewInput =
+    renewUI.querySelector('#sk-renew-code-new');
+
+
+  const renewInfo =
+    renewUI.querySelector('#sk-renew-info-new');
+
+
+  renewUI
+    .querySelectorAll('[data-sk-mode]')
+    .forEach(btn => {
+      btn.addEventListener('click', () => {
+        checkoutMode = btn.dataset.skMode;
+
+        renewUI
+          .querySelectorAll('[data-sk-mode]')
+          .forEach(other => {
+            other.classList.toggle(
+              'active',
+              other === btn
+            );
+          });
+
+        renewPanel.hidden =
+          checkoutMode !== 'renew';
+
+        const planSection =
+          document.querySelector('#sk-plans')?.closest('.sk-section');
+
+        if (planSection) {
+          planSection.hidden = checkoutMode === 'renew';
+        }
+
+        renewInfo.textContent =
+          checkoutMode === 'renew'
+            ? 'Тариф определяется по вашему коду и при продлении не изменяется.'
+            : '';
+
+        if (checkoutMode === 'renew') {
+          renewInput.focus();
+          pay.textContent = 'Продлить подписку';
+        } else {
+          pay.textContent = 'Перейти к оплате';
+        }
+      });
+    });
+
+  function renewDate(value) {
+    if (!value) return '—';
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+      return String(value);
+    }
+
+    return date.toLocaleDateString('ru-RU');
+  }
+
+
+
+  // Удаляем старые JS-обработчики кнопки оплаты.
+  const pay = oldPay.cloneNode(true);
+  oldPay.replaceWith(pay);
+  pay.removeAttribute('onclick');
+
+  pay.disabled = true;
+  pay.textContent = 'Проверяем доступность оплаты…';
+
+  if (!document.querySelector('#sk-offer-acceptance')) {
+    const note = document.createElement('div');
+    note.id = 'sk-offer-acceptance';
+    note.className = 'sk-email-help';
+    note.style.margin = '0 2px 18px';
+    note.innerHTML =
+      'Нажимая «Перейти к оплате», вы принимаете условия ' +
+      '<a href="/offer.html" target="_blank" rel="noopener noreferrer">' +
+      'Публичной оферты</a>.';
+    pay.parentNode.insertBefore(note, pay);
+  }
+
+  const plans = ['personal', 'personal_plus', 'family'];
+  const periods = [1, 3, 6, 12];
+
+  function planCode() {
+    const rows = [...document.querySelectorAll('.sk-plan')];
+    const i = rows.findIndex(x => x.classList.contains('selected'));
+    return plans[i >= 0 ? i : 0];
+  }
+
+  function months() {
+    const i = Number(duration.value || 0);
+    return periods[i] || 1;
+  }
+
+  function message(text, error = false) {
+    status.textContent = text;
+    status.style.color = error ? '#9c2f2f' : '';
+  }
+
+  async function checkReady() {
+    try {
+      const r = await fetch('/api/checkout/payment-ready', {
+        cache: 'no-store',
+        headers: {'Accept': 'application/json'}
+      });
+
+      const data = await r.json();
+
+      if (r.ok && data.ok === true && data.ready === true) {
+        pay.disabled = false;
+        pay.textContent = 'Перейти к оплате';
+        message('');
+        return;
+      }
+    } catch (_) {}
+
+    pay.disabled = true;
+    pay.textContent = 'Оплата временно недоступна';
+    message('Онлайн-оплата сейчас настраивается. Попробуйте немного позже.');
+  }
+
+  pay.addEventListener('click', async () => {
+    if (pay.disabled) return;
+
+    const customerEmail = email.value.trim();
+
+    if (!customerEmail || !email.checkValidity()) {
+      email.focus();
+      message('Укажите корректную электронную почту.', true);
+      return;
+    }
+
+    if (!consent.checked) {
+      consent.focus();
+      message('Подтвердите согласие на обработку персональных данных.', true);
+      return;
+    }
+
+    let renewalCode = '';
+
+    if (checkoutMode === 'renew') {
+      renewalCode = renewInput.value.trim();
+
+      if (!renewalCode) {
+        renewInput.focus();
+        message('Введите код Skryon.', true);
+        return;
+      }
+    }
+
+    pay.disabled = true;
+    pay.textContent = 'Создаём платёж…';
+    message('Соединяемся с ЮKassa. Сумма проверяется на сервере.');
+
+    try {
+      const r = await fetch('/api/checkout/payment', {
+        method: 'POST',
+        cache: 'no-store',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          email: customerEmail,
+          plan: planCode(),
+          months: months(),
+          personalDataConsent: true,
+          paymentMethod: selectedPaymentMethod(),
+          mode: checkoutMode,
+          code: renewalCode
+        })
+      });
+
+      const data = await r.json().catch(() => ({}));
+
+      if (!r.ok || !data.ok || !data.confirmationUrl) {
+        const errors = {
+          personal_data_consent_required:
+            'Подтвердите согласие на обработку персональных данных.',
+          invalid_email:
+            'Проверьте адрес электронной почты.',
+          invalid_plan:
+            'Не удалось определить тариф.',
+          invalid_months:
+            'Выберите срок 1, 3, 6 или 12 месяцев.',
+          renew_code_invalid:
+            'Не удалось продлить этот код. Проверьте код и попробуйте ещё раз.',
+          too_many_attempts:
+            'Слишком много попыток. Попробуйте немного позже.',
+          payment_not_configured:
+            'Оплата временно недоступна.',
+          payment_provider_unavailable:
+            'ЮKassa временно не отвечает.'
+        };
+
+        throw new Error(
+          errors[data.reason] ||
+          'Не удалось создать платёж. Попробуйте ещё раз.'
+        );
+      }
+
+      const target = new URL(data.confirmationUrl);
+
+      if (target.protocol !== 'https:') {
+        throw new Error('Получена некорректная ссылка на оплату.');
+      }
+
+      message('Переходим на защищённую страницу ЮKassa…');
+      window.location.assign(target.href);
+
+    } catch (e) {
+      pay.disabled = false;
+      pay.textContent = checkoutMode === 'renew'
+        ? 'Продлить подписку'
+        : 'Перейти к оплате';
+      message(
+        e?.message || 'Ошибка соединения. Попробуйте ещё раз.',
+        true
+      );
+    }
+  });
+
+  checkReady();
+});
+</script>
+
+
+<!-- SKRYON_CONSENT_AFTER_PAYMENT_V1_START -->
+<script>
+(function () {
+    function moveConsent() {
+        const grid = document.querySelector('.sk-pm-grid');
+        if (!grid) return false;
+
+        const boxes = [...document.querySelectorAll('input[type="checkbox"]')];
+
+        const checkbox = boxes.find(cb => {
+            const label = cb.closest('label');
+            const parent = cb.parentElement;
+
+            const text =
+                (label ? label.innerText : '') +
+                ' ' +
+                (parent ? parent.innerText : '');
+
+            return text.includes('Я даю согласие') ||
+                   text.includes('обработку персональных данных');
+        });
+
+        if (!checkbox) return false;
+
+        let row = checkbox.closest('label');
+
+        if (!row) {
+            row = checkbox.parentElement;
+
+            while (
+                row &&
+                row.parentElement &&
+                !row.innerText.includes('Политикой конфиденциальности')
+            ) {
+                row = row.parentElement;
+            }
+        }
+
+        if (!row) return false;
+
+        // Переносим сразу под всеми способами оплаты
+        grid.insertAdjacentElement('afterend', row);
+
+        // Только отступы — существующий дизайн сохраняем
+        row.style.marginTop = '22px';
+        row.style.marginBottom = '4px';
+
+        return true;
+    }
+
+    if (moveConsent()) return;
+
+    // Способы оплаты могут создаваться JS чуть позже
+    let attempts = 0;
+
+    const timer = setInterval(() => {
+        attempts++;
+
+        if (moveConsent() || attempts > 50) {
+            clearInterval(timer);
+        }
+    }, 100);
+})();
+</script>
+<!-- SKRYON_CONSENT_AFTER_PAYMENT_V1_END -->
+
+<!-- SKRYON_HIDE_TOTAL_CARD_V1_START -->
+<script>
+(function () {
+    function hideTotalCard() {
+        const all = [...document.querySelectorAll('body *')];
+
+        const label = all.find(el =>
+            el.children.length === 0 &&
+            el.textContent.trim() === 'К оплате'
+        );
+
+        if (!label) return false;
+
+        let box = label.parentElement;
+
+        while (box && box !== document.body) {
+            const text = box.innerText || '';
+
+            if (
+                text.includes('К оплате') &&
+                /₽/.test(text) &&
+                text.length < 80
+            ) {
+                box.style.display = 'none';
+                return true;
+            }
+
+            box = box.parentElement;
+        }
+
+        return false;
+    }
+
+    if (hideTotalCard()) return;
+
+    let tries = 0;
+    const timer = setInterval(() => {
+        tries++;
+        if (hideTotalCard() || tries > 50) {
+            clearInterval(timer);
+        }
+    }, 100);
+})();
+</script>
+<!-- SKRYON_HIDE_TOTAL_CARD_V1_END -->
+
+<!-- SKRYON_SBP_SMALL_NO_UNDERLINE_V1_START -->
+<style>
+/* СБП делаем меньше */
+button[data-method="sbp"] .sk-pm-icon,
+.sk-pm[data-method="sbp"] .sk-pm-icon {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+button[data-method="sbp"] .sk-pm-icon img,
+.sk-pm[data-method="sbp"] .sk-pm-icon img {
+    width: 36px !important;
+    height: 36px !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+
+/* убираем подчёркивания в согласии */
+label a[href*="privacy"],
+label a[href*="policy"],
+label a[href*="personal"],
+label a[href*="offer"],
+label a {
+    text-decoration: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+/* если согласие рендерится не через label */
+[class*="consent"] a,
+[class*="policy"] a {
+    text-decoration: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+</style>
+<!-- SKRYON_SBP_SMALL_NO_UNDERLINE_V1_END -->
+
+
+<!-- SKRYON_AUTORENEW_UI_V2 -->
+<style id="sk-autorenew-style-v2">
+  .sk-email-label-v2{display:block;margin:0 0 8px;font-weight:650;font-size:14px;line-height:1.3}
+  .sk-email-hint-v2{margin:7px 0 0;font-size:12px;line-height:1.4;opacity:.68}
+  #sk-autorenew-box{margin:14px 0 16px;padding:14px 15px;border:1px solid rgba(120,140,128,.28);border-radius:16px;background:rgba(120,160,132,.07)}
+  #sk-autorenew-box label{display:flex;gap:11px;align-items:flex-start;cursor:pointer;font-weight:650;line-height:1.35}
+  #sk-autorenew-box input{width:19px;height:19px;margin:1px 0 0;flex:0 0 auto}
+  #sk-autorenew-box.is-disabled label{cursor:default;opacity:.58}
+  #sk-autorenew-note{margin:8px 0 0 30px;font-size:12px;line-height:1.45;opacity:.72}
+  #sk-autorenew-note a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  #sk-autorenew-state{margin:7px 0 0 30px;font-size:12px;line-height:1.35;opacity:.68}
+</style>
+<script>
+(() => {
+  const nativeFetch = window.fetch.bind(window);
+  let toggle = null;
+
+  function findEmailInput() {
+    return document.querySelector(
+      'input[type="email"], input[autocomplete="email"], input[name="email"], #email, #sk-email'
+    );
+  }
+
+  function normalizeEmailField() {
+    const input = findEmailInput();
+    if (!input || !input.parentNode) return null;
+
+    if (!input.id) input.id = 'sk-checkout-email';
+
+    let label = document.querySelector(`label[for="${CSS.escape(input.id)}"]`);
+    if (!label) {
+      label = [...document.querySelectorAll('label, .label, .field-label, p, span, div')]
+        .find((el) => {
+          if (el === input || el.contains(input)) return false;
+          const text = (el.textContent || '').trim().replace(/\s+/g, ' ');
+          return /^(электронная\s+почта|e-?mail)(\s|$|:)/i.test(text) && text.length < 90;
+        }) || null;
+    }
+
+    if (!label) {
+      label = document.createElement('label');
+      label.textContent = 'Электронная почта';
+    }
+    label.classList.add('sk-email-label-v2');
+    label.setAttribute('for', input.id);
+    input.parentNode.insertBefore(label, input);
+
+    let hint = input.parentNode.querySelector('.sk-email-hint-v2');
+    if (!hint) {
+      hint = document.createElement('div');
+      hint.className = 'sk-email-hint-v2';
+      hint.textContent = 'На эту почту придёт подтверждение оплаты и информация по подписке.';
+      input.insertAdjacentElement('afterend', hint);
+    }
+    return {input, host: input.parentNode, hint};
+  }
+
+  function findPayButton() {
+    const direct = document.querySelector('#sk-pay, #pay, [data-sk-pay], button[type="submit"]');
+    if (direct) return direct;
+    return [...document.querySelectorAll('button')].find((button) =>
+      /перейти\s+к\s+оплате|продлить\s+подписку|оплатить/i.test(button.textContent || '')
+    ) || null;
+  }
+
+  function mountAutorenew() {
+    const email = normalizeEmailField();
+    if (document.getElementById('sk-autorenew-box')) {
+      toggle = document.getElementById('sk-autorenew-toggle');
+      return document.getElementById('sk-autorenew-box');
+    }
+
+    const box = document.createElement('div');
+    box.id = 'sk-autorenew-box';
+    box.className = 'is-disabled';
+    box.innerHTML = `
+      <label for="sk-autorenew-toggle">
+        <input id="sk-autorenew-toggle" type="checkbox" autocomplete="off" disabled>
+        <span>Автопродление подписки</span>
+      </label>
+      <div id="sk-autorenew-note">
+        Списание выполняется перед окончанием оплаченного периода. Платёжный способ сохраняется в ЮKassa, полные реквизиты карты Skryon не хранит. <a href="/autorenewal" target="_blank" rel="noopener">Условия</a>.
+      </div>
+      <div id="sk-autorenew-state">Проверяем доступность автопродления…</div>`;
+
+    const payButton = findPayButton();
+    if (email && email.host) {
+      email.host.insertAdjacentElement('afterend', box);
+    } else if (payButton && payButton.parentNode) {
+      payButton.parentNode.insertBefore(box, payButton);
+    } else {
+      return null;
+    }
+
+    toggle = box.querySelector('#sk-autorenew-toggle');
+    return box;
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    const options = init ? {...init} : {};
+    const method = String(options.method || 'GET').toUpperCase();
+    if (method === 'POST' && url.includes('/api/checkout/payment') && options.body) {
+      try {
+        const data = JSON.parse(options.body);
+        const enabled = Boolean(toggle && toggle.checked && !toggle.disabled);
+        data.autorenew = enabled;
+        data.autorenewConsent = enabled;
+        options.body = JSON.stringify(data);
+      } catch (_) {}
+    }
+    return nativeFetch(input, options);
+  };
+
+  async function initAutorenew() {
+    const box = mountAutorenew();
+    if (!box) return;
+    const state = box.querySelector('#sk-autorenew-state');
+    try {
+      const response = await nativeFetch('/api/checkout/payment-ready', {cache:'no-store'});
+      const data = await response.json();
+      if (response.ok && data && data.autorenew === true) {
+        box.classList.remove('is-disabled');
+        toggle.disabled = false;
+        state.textContent = 'Опция выключена по умолчанию. Включите её только если хотите автоматические списания.';
+      } else {
+        box.classList.add('is-disabled');
+        toggle.disabled = true;
+        state.textContent = 'Автопродление сейчас недоступно. Разовая оплата работает как обычно.';
+      }
+    } catch (_) {
+      box.classList.add('is-disabled');
+      toggle.disabled = true;
+      state.textContent = 'Автопродление сейчас недоступно. Разовая оплата работает как обычно.';
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAutorenew, {once:true});
+  } else {
+    initAutorenew();
+  }
+})();
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лицензии и компоненты — Skryon</title>
+
+<style>
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  min-height:100%;
+  background:#fbfbf8;
+  color:#111312;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+
+.header{
+  display:flex;
+  justify-content:flex-end;
+  padding:26px clamp(22px,5vw,70px);
+}
+
+.brand{
+  color:#111312;
+  text-decoration:none;
+  font-size:20px;
+  font-weight:600;
+}
+
+main{
+  width:min(850px,calc(100% - 44px));
+  margin:80px auto 120px;
+}
+
+.label{
+  margin-bottom:24px;
+  color:#858986;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+h1{
+  margin:0 0 50px;
+  font-size:clamp(43px,7vw,76px);
+  line-height:.98;
+  letter-spacing:-.045em;
+  font-weight:300;
+}
+
+.text{
+  max-width:720px;
+}
+
+p{
+  margin:0 0 24px;
+  color:#505552;
+  font-size:17px;
+  line-height:1.75;
+}
+
+.links{
+  margin-top:50px;
+  border-top:1px solid #d7dad8;
+}
+
+.links a{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 0;
+  border-bottom:1px solid #d7dad8;
+  color:#111312;
+  text-decoration:none;
+  font-size:16px;
+}
+
+.links a:after{
+  content:"↗";
+  color:#858986;
+}
+
+@media(max-width:720px){
+  .header{
+    padding:20px 22px;
+  }
+
+  main{
+    margin-top:55px;
+    margin-bottom:80px;
+  }
+
+  p{
+    font-size:16px;
+  }
+}
+
+/* SKRYON_WORDMARK_CALM_V1 - exact Figma direction 03 */
+.skryon-wordmark-link{display:inline-block;line-height:0;text-decoration:none;}
+.skryon-wordmark{display:block;width:112px;height:auto;max-width:100%;}
+.brand .skryon-wordmark,.brand.skryon-wordmark-wrap .skryon-wordmark{width:112px;}
+.header-brand .header-wordmark{display:block;width:127px;height:auto;max-width:none;}
+/* /SKRYON_WORDMARK_CALM_V1 */
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <a class="brand skryon-wordmark-wrap" href="/" aria-label="Skryon"><img src="/assets/skryon-wordmark-calm.svg?v=20260929-clean2" alt="Skryon" class="skryon-wordmark"></a>
+</header>
+
+<main>
+  <div class="label">Документы</div>
+
+  <h1>Лицензии<br>и компоненты</h1>
+
+  <div class="text">
+
+    <p>
+      Android-приложение Skryon основано на открытом проекте v2rayNG
+      и распространяется на условиях GNU General Public License v3.0 (GPLv3).
+    </p>
+
+    <p>
+      В версии Skryon изменены интерфейс и логика работы приложения.
+      Skryon — самостоятельная модификация, а не официальный продукт
+      разработчиков v2rayNG.
+    </p>
+
+    <p>
+      Авторские права на исходные компоненты принадлежат их авторам.
+      Изменение и распространение приложения допускаются на условиях GPLv3.
+    </p>
+
+    <div class="links">
+
+      <a href="https://github.com/2dust/v2rayNG"
+         target="_blank"
+         rel="noopener noreferrer">
+        Исходный проект v2rayNG
+      </a>
+
+      <a href="https://www.gnu.org/licenses/gpl-3.0.html"
+         target="_blank"
+         rel="noopener noreferrer">
+        Текст лицензии GPLv3
+      </a>
+
+    </div>
+
+  </div>
+</main>
+
+</body>
+</html>

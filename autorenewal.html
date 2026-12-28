@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Автопродление Skryon — условия и отключение</title>
+<meta name="description" content="Условия автопродления подписки Skryon, повторных платежей и отключения автопродления.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#fbfbf8;color:#111312;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.header{display:flex;justify-content:flex-end;padding:26px clamp(22px,5vw,70px)}
+.brand{color:#111312;text-decoration:none;font-size:20px;font-weight:600}
+main{width:min(850px,calc(100% - 44px));margin:80px auto 120px}
+.label{margin-bottom:24px;color:#858986;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+h1{margin:0 0 50px;font-size:clamp(43px,7vw,76px);line-height:.98;letter-spacing:-.045em;font-weight:300}
+.text{max-width:720px}
+h2{margin:58px 0 20px;color:#111312;font-size:24px;line-height:1.25;letter-spacing:-.025em;font-weight:500}
+h3{margin:34px 0 14px;color:#111312;font-size:18px;line-height:1.35;font-weight:500}
+p{margin:0 0 24px;color:#505552;font-size:17px;line-height:1.75}
+ul{margin:0 0 28px;padding-left:20px;color:#505552;font-size:17px;line-height:1.75}
+li{margin:7px 0}
+strong{color:#111312;font-weight:600}
+a{color:#111312}
+.note{margin:38px 0;padding:24px 0;border-top:1px solid #d7dad8;border-bottom:1px solid #d7dad8}
+.note p{margin:0;color:#343936}
+.links{margin-top:60px;border-top:1px solid #d7dad8}
+.links a{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid #d7dad8;color:#111312;text-decoration:none;font-size:16px}
+.links a:after{content:"↗";color:#858986}
+.meta{margin-top:18px;color:#858986;font-size:14px;line-height:1.7}
+.manage{margin-top:38px;padding:24px 0;border-top:1px solid #d7dad8;border-bottom:1px solid #d7dad8}
+.manage h2{margin:0 0 20px}
+.manage button{width:100%;padding:18px 0;border:0;border-top:1px solid #111312;border-bottom:1px solid #111312;background:transparent;color:#111312;font:inherit;font-size:16px;font-weight:600;text-align:left;cursor:pointer}
+.manage button:after{content:"→";float:right;color:#858986}
+.manage button:disabled{cursor:default;opacity:.42}
+.status{margin-top:18px;color:#858986;font-size:14px;line-height:1.7}
+@media(max-width:720px){.header{padding:20px 22px}main{margin-top:55px;margin-bottom:80px}p,ul{font-size:16px}h2{margin-top:48px}}
+
+/* SKRYON_WORDMARK_CALM_V1 - exact Figma direction 03 */
+.skryon-wordmark-link{display:inline-block;line-height:0;text-decoration:none;}
+.skryon-wordmark{display:block;width:112px;height:auto;max-width:100%;}
+.brand .skryon-wordmark,.brand.skryon-wordmark-wrap .skryon-wordmark{width:112px;}
+.header-brand .header-wordmark{display:block;width:127px;height:auto;max-width:none;}
+/* /SKRYON_WORDMARK_CALM_V1 */
+</style>
+</head>
+<body>
+<header class="header"><a class="brand skryon-wordmark-wrap" href="/" aria-label="Skryon"><img src="/assets/skryon-wordmark-calm.svg?v=20260929-clean2" alt="Skryon" class="skryon-wordmark"></a></header>
+<main>
+<div class="label">Документы</div>
+<h1>Автопродление<br>подписки</h1>
+<div class="text">
+<p>Настоящие условия описывают подключение, проведение и отключение автоматического продления подписки Skryon.</p>
+<div class="meta">Редакция условий: 23 сентября 2026 года</div>
+
+<h2>1. Как подключается автопродление</h2>
+<p>Автопродление является дополнительной опцией и по умолчанию выключено. Оно подключается только тогда, когда пользователь самостоятельно отмечает соответствующую галочку при оплате и подтверждает условия повторных списаний.</p>
+
+<h2>2. Как проходят повторные платежи</h2>
+<ul>
+<li>платёжный способ сохраняется на стороне ЮKassa для последующих платежей;</li>
+<li>Skryon не получает и не хранит полный номер банковской карты, срок действия или CVC/CVV;</li>
+<li>Skryon хранит технический идентификатор сохранённого способа оплаты, параметры подписки и сведения о согласии;</li>
+<li>период автопродления совпадает с выбранным при подключении периодом: 1, 3, 6 или 12 месяцев;</li>
+<li>сумма повторного платежа фиксируется в момент подключения автопродления и не увеличивается автоматически без нового согласия пользователя;</li>
+<li>первая попытка повторного списания выполняется примерно за 24 часа до окончания оплаченного периода.</li>
+</ul>
+
+<h2>3. Если платёж не прошёл</h2>
+<p>Если ЮKassa отклонила повторный платёж, Skryon может выполнить до четырёх попыток с интервалом около 6 часов. Подписка продлевается только после подтверждённого успешного платежа. Если платежи не проходят, автопродление приостанавливается, а пользователь может оплатить подписку вручную.</p>
+
+<h2>4. Отключение автопродления</h2>
+<p>Автопродление можно отключить в любой момент до следующего успешного списания. После отключения будущие автоматические списания прекращаются, а уже оплаченный период продолжает действовать до своего окончания.</p>
+<p>Для самостоятельного отключения используется персональная защищённая ссылка, отправленная на email после подключения. Также можно обратиться в поддержку: <a href="mailto:support@skryon.ru">support@skryon.ru</a>.</p>
+
+<h2>5. Платёжные и персональные данные</h2>
+<p>Для работы автопродления могут обрабатываться email, технический идентификатор платёжного способа ЮKassa, выбранный тариф и период, сумма платежа, дата и версия согласия, идентификаторы и статусы платёжных операций.</p>
+<p>Полные реквизиты банковской карты обрабатываются платёжной инфраструктурой ЮKassa и не передаются Skryon в полном виде. После отключения автопродления сохранённый платёжный идентификатор больше не используется Skryon для новых автоматических списаний.</p>
+
+<h2>6. Согласие</h2>
+<p>Отмечая галочку автопродления, пользователь подтверждает, что ознакомился с этими условиями, разрешает сохранить платёжный способ на стороне ЮKassa и поручает Skryon инициировать повторные платежи на описанных выше условиях.</p>
+
+<div class="note"><p><strong>Важно:</strong> изменение периода, тарифа или суммы автопродления не применяется автоматически к уже подключённой подписке без нового согласия пользователя.</p></div>
+
+<div class="manage" id="manage">
+<h2>Отключить автопродление</h2>
+<p id="manageText">Откройте персональную ссылку из письма Skryon. VPN-код для отключения вводить не требуется.</p>
+<button id="disableBtn" type="button" disabled>Отключить автопродление</button>
+<div class="status" id="status" aria-live="polite"></div>
+</div>
+
+<div class="links">
+<a href="/privacy.html">Политика конфиденциальности</a>
+<a href="/offer.html">Публичная оферта</a>
+</div>
+<div class="meta">Контакт: <a href="mailto:support@skryon.ru">support@skryon.ru</a></div>
+</div>
+</main>
+<script>
+(() => {
+  const button = document.getElementById('disableBtn');
+  const status = document.getElementById('status');
+  const text = document.getElementById('manageText');
+  const params = new URLSearchParams(location.hash.startsWith('#') ? location.hash.slice(1) : '');
+  const token = params.get('token') || '';
+  if (token.length >= 32) {
+    button.disabled = false;
+    text.textContent = 'Персональная ссылка распознана. Нажмите кнопку ниже, чтобы прекратить будущие автоматические списания.';
+  }
+  button.addEventListener('click', async () => {
+    if (!token || button.disabled) return;
+    button.disabled = true;
+    status.textContent = 'Отключаем…';
+    try {
+      const response = await fetch('/api/checkout/autorenew/disable', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({token})
+      });
+      if (!response.ok) throw new Error('request_failed');
+      status.textContent = 'Готово. Будущие автоматические списания прекращены.';
+      history.replaceState(null, '', location.pathname);
+    } catch (e) {
+      button.disabled = false;
+      status.textContent = 'Не удалось выполнить запрос. Попробуйте ещё раз или напишите на support@skryon.ru.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
