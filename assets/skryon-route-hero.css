@@ -34,7 +34,8 @@
 }
 .sk-route-hero .sk-route-brand {
   position: absolute;
-  top: 4.1%;
+  top: 2.30625vw;
+  top: calc(var(--sk-u) * 2.30625);
   right: 4.05%;
   z-index: 3;
   color: #080808;
@@ -178,7 +179,8 @@
     height: calc(var(--sk-u) * 177.777778);
   }
   .sk-route-hero .sk-route-brand {
-    top: 4.1%;
+    top: 7.288888vw;
+    top: calc(var(--sk-u) * 7.288888);
     right: 5.3%;
     font-size: 10vw;
     font-size: calc(var(--sk-u) * 10);
