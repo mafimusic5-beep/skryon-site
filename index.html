@@ -3599,7 +3599,7 @@ main,
 
 <div class="sk-love">
 
-<section id="skryon-devices" class="sk-everywhere">
+<section id="skryon-devices" class="sk-everywhere" tabindex="-1">
   <div class="sk-love__inner">
 
     <div class="sk-everywhere__head">
@@ -5718,5 +5718,85 @@ document.addEventListener('DOMContentLoaded', function () {
   grab.addEventListener('pointercancel',function(e){endDrag(e,true);});
 })();
 </script>
+<!-- SKRYON_HERO_SMOOTH_SCROLL_START -->
+<script>
+(function () {
+  var link = document.querySelector('.sk-route-next');
+  var target = document.getElementById('skryon-devices');
+  if (!link || !target || !window.requestAnimationFrame) return;
+
+  var frame = 0;
+  var active = false;
+  var root = document.documentElement;
+  var previousBehavior = '';
+  var previousPriority = '';
+  var passive = { passive: true };
+
+  function stop() {
+    if (!active) return;
+    active = false;
+    window.cancelAnimationFrame(frame);
+    root.style.removeProperty('scroll-behavior');
+    if (previousBehavior) root.style.setProperty('scroll-behavior', previousBehavior, previousPriority);
+    window.removeEventListener('wheel', stop);
+    window.removeEventListener('touchstart', stop);
+    window.removeEventListener('keydown', onKey);
+  }
+
+  function onKey(event) {
+    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' ', 'Escape'].indexOf(event.key) !== -1) stop();
+  }
+
+  link.addEventListener('click', function (event) {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    event.preventDefault();
+    stop();
+
+    var start = window.pageYOffset || root.scrollTop || 0;
+    var destination = Math.max(0, target.getBoundingClientRect().top + start);
+    var distance = destination - start;
+    var duration = Math.max(460, Math.min(850, 360 + Math.abs(distance) * 0.38));
+    var began = null;
+    var keyboard = event.detail === 0;
+    var hash = link.getAttribute('href');
+
+    // Disable native CSS smooth-scroll only during this animation, so even
+    // TV browsers that ignore native smooth scrolling follow the same easing.
+    previousBehavior = root.style.getPropertyValue('scroll-behavior');
+    previousPriority = root.style.getPropertyPriority('scroll-behavior');
+    root.style.setProperty('scroll-behavior', 'auto', 'important');
+    active = true;
+    window.addEventListener('wheel', stop, passive);
+    window.addEventListener('touchstart', stop, passive);
+    window.addEventListener('keydown', onKey);
+
+    if (window.location.hash !== hash && window.history && window.history.pushState) {
+      window.history.pushState(null, '', hash);
+    }
+
+    function tick(now) {
+      if (!active) return;
+      if (began === null) began = now;
+      var progress = Math.min(1, (now - began) / duration);
+      var eased = progress < 0.5
+        ? 4 * progress * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+      window.scrollTo(0, Math.round(start + distance * eased));
+      if (progress < 1) {
+        frame = window.requestAnimationFrame(tick);
+      } else {
+        window.scrollTo(0, Math.round(target.getBoundingClientRect().top + (window.pageYOffset || root.scrollTop || 0)));
+        stop();
+        if (keyboard) target.focus({ preventScroll: true });
+      }
+    }
+
+    frame = window.requestAnimationFrame(tick);
+  });
+})();
+</script>
+<!-- SKRYON_HERO_SMOOTH_SCROLL_END -->
 </body>
 </html>
