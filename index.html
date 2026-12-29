@@ -3640,7 +3640,15 @@ main,
           </div>
         </div>
         <div class="sk-notebook-base" aria-hidden="true">
-          <div class="sk-notebook-deck"></div>
+          <div class="sk-notebook-deck">
+            <div class="sk-notebook-keyboard">
+              <span class="sk-keyboard-row sk-keyrow-top"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="sk-keyboard-row sk-keyrow-middle"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="sk-keyboard-row sk-keyrow-third"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="sk-keyboard-row sk-keyrow-bottom"><i></i><i></i><i></i><i class="sk-keyboard-space"></i><i></i><i></i><i></i></span>
+            </div>
+            <span class="sk-notebook-palmrest"></span>
+          </div>
           <span class="sk-notebook-edge"></span>
         </div>
       </div>
@@ -6029,58 +6037,81 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 }
 </style>
-<style id="skryon-notebook-body-v5">
-/* Slim monolithic notebook with a restrained three-quarter perspective. */
-#skryon-devices .sk-device-stage>.sk-device-laptop {
+<style id="skryon-notebook-body-v6">
+/* Concept 2: near-frontal display, slim bezel and a physically coherent shallow deck. */
+#skryon-devices .sk-device-stage>.sk-device-laptop{
   overflow:visible !important;
-  border-radius:18px 18px 4px 4px !important;
-  transform:translateX(-50%) perspective(1000px) rotateY(-11deg) rotateX(4deg) scale(var(--sk-laptop-scale)) !important;
+  padding:6px 6px 9px !important;
+  border-radius:14px 14px 4px 4px !important;
+  bottom:calc(var(--sk-center-bottom) + 4px) !important;
+  transform:translateX(-50%) perspective(1200px) rotateX(2deg) scale(var(--sk-laptop-scale)) !important;
 }
-#skryon-devices .sk-device-stage>.sk-device-laptop::after {
-  content:none !important;
-  display:none !important;
+#skryon-devices .sk-device-stage>.sk-device-laptop>.sk-mini-screen{
+  border-radius:8px 8px 3px 3px !important;
+}
+#skryon-devices .sk-device-stage>.sk-device-laptop::before{
+  width:5px !important;height:5px !important;top:4px !important;
+}
+#skryon-devices .sk-device-laptop .sk-reliability-panther{width:37%}
+#skryon-devices .sk-device-stage>.sk-device-laptop::after{
+  content:none !important;display:none !important;
 }
 #skryon-devices .sk-notebook-base{
-  position:absolute;
-  z-index:2;
-  top:calc(100% - 1px);
-  left:-8%;
-  width:116%;
-  height:15px;
-  pointer-events:none;
-  filter:drop-shadow(0 5px 5px rgba(13,17,15,.12));
+  position:absolute;z-index:2;
+  top:calc(100% - 1px);left:-6%;width:112%;height:39px;
+  pointer-events:none;filter:drop-shadow(0 5px 5px rgba(13,17,15,.14));
 }
 #skryon-devices .sk-notebook-deck{
-  position:absolute;
-  inset:0 0 auto;
-  height:3px;
-  clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);
-  background:#252726;
+  position:absolute;inset:0 0 7px;
+  clip-path:polygon(5.4% 0,94.6% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,#292b2a 0%,#393b39 30%,#424442 100%);
+}
+#skryon-devices .sk-notebook-keyboard{
+  position:absolute;inset:12% 9% 30%;
+  display:flex;flex-direction:column;gap:12%;
+}
+#skryon-devices .sk-keyboard-row{
+  flex:1 1 0;min-height:0;
+  display:flex;gap:1.2%;
+}
+#skryon-devices .sk-keyrow-top{margin-inline:2%}
+#skryon-devices .sk-keyrow-middle{margin-inline:1.6%}
+#skryon-devices .sk-keyrow-third{margin-inline:1%}
+#skryon-devices .sk-keyrow-bottom{margin-inline:8%}
+#skryon-devices .sk-keyboard-row i{
+  display:block;flex:1 1 0;min-width:0;border-radius:1.4px;
+  background:#232523;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+}
+#skryon-devices .sk-keyboard-row .sk-keyboard-space{flex:4 1 0}
+#skryon-devices .sk-notebook-palmrest{
+  position:absolute;width:25%;left:37.5%;bottom:3%;height:20%;
+  border:1px solid rgba(17,19,17,.24);border-radius:2px;
 }
 #skryon-devices .sk-notebook-edge{
-  position:absolute;
-  inset:3px 0 0;
-  border-radius:2px 2px 13px 13px;
-  background:linear-gradient(180deg,#383a39 0%,#2d2f2e 25%,#252726 66%,#1b1d1c 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+  position:absolute;inset:auto 0 0;height:8px;
+  border-radius:1px 1px 12px 12px;
+  background:linear-gradient(180deg,#393b39 0%,#2b2d2b 40%,#1d1f1d 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
 }
 #skryon-devices .sk-notebook-edge::after{
-  content:"";
-  position:absolute;
-  top:0;
-  left:43%;
-  width:14%;
-  height:4px;
-  border-radius:0 0 5px 5px;
-  background:linear-gradient(180deg,#111312,#202221);
-  box-shadow:0 1px 0 rgba(255,255,255,.09);
+  content:"";position:absolute;top:0;left:43%;width:14%;height:4px;
+  border-radius:0 0 4px 4px;background:#1a1c1a;
 }
 @media(max-width:600px){
-  #skryon-devices .sk-device-stage>.sk-device-laptop{border-radius:13px 13px 3px 3px !important;transform:translateX(-50%) perspective(720px) rotateY(-10deg) rotateX(4deg) scale(var(--sk-laptop-scale)) !important}
-  #skryon-devices .sk-notebook-base{height:11px}
-  #skryon-devices .sk-notebook-deck{height:2px}
-  #skryon-devices .sk-notebook-edge{top:2px}
+  #skryon-devices .sk-device-stage>.sk-device-laptop{
+    padding:4px 4px 6px !important;
+    border-radius:10px 10px 3px 3px !important;
+    transform:translateX(-50%) perspective(800px) rotateX(2deg) scale(var(--sk-laptop-scale)) !important;
+  }
+  #skryon-devices .sk-device-stage>.sk-device-laptop>.sk-mini-screen{border-radius:6px 6px 2px 2px !important}
+  #skryon-devices .sk-device-stage>.sk-device-laptop::before{width:4px !important;height:4px !important;top:3px !important}
+  #skryon-devices .sk-notebook-base{height:27px}
+  #skryon-devices .sk-notebook-deck{bottom:5px}
+  #skryon-devices .sk-notebook-edge{height:6px}
   #skryon-devices .sk-notebook-edge::after{height:3px}
+  #skryon-devices .sk-keyboard-row i{border-radius:1px}
+  #skryon-devices .sk-notebook-palmrest{border-width:.6px}
 }
 </style>
 </body>
