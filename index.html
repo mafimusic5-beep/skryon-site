@@ -6114,23 +6114,23 @@ document.addEventListener('DOMContentLoaded', function () {
   #skryon-devices .sk-notebook-palmrest{border-width:.6px}
 }
 </style>
-<style id="skryon-landscape-tablet-v3">
+<style id="skryon-landscape-tablet-v4">
 /* Rotate the right-hand tablet housing without rotating its interface. */
 #skryon-devices .sk-device-stage > .sk-device-tablet{
   width:300px !important;
   height:230px !important;
 }
 #skryon-devices .sk-device-stage > .sk-device-tablet::before{
-  top:50% !important;
-  left:auto !important;
-  right:2px !important;
-  width:7px !important;
-  height:7px !important;
-  transform:translateY(-50%) !important;
-  box-sizing:border-box !important;
-  border:1px solid #676b68 !important;
-  background:radial-gradient(circle at 35% 33%,#888e8a 0%,#343936 23%,#101312 52%,#090b0a 100%) !important;
-  box-shadow:0 0 0 .45px rgba(0,0,0,.4) !important;
+  top:7px !important;
+  left:50% !important;
+  right:auto !important;
+  width:9px !important;
+  height:9px !important;
+  transform:translateX(-50%) !important;
+  border:0 !important;
+  border-radius:50% !important;
+  background:#0b0b0b !important;
+  box-shadow:none !important;
 }
 #skryon-devices .sk-device-tablet .sk-reliability-state{gap:7px;gap:3cqw}
 #skryon-devices .sk-device-tablet .sk-reliability-panther{width:44%}
@@ -6147,7 +6147,7 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 @media(max-width:600px){
   #skryon-devices .sk-device-stage > .sk-device-tablet::before{
-    right:1px !important;width:5px !important;height:5px !important;border-width:.7px !important;
+    top:5px !important;width:7px !important;height:7px !important;
   }
   #skryon-devices .sk-device-stage > .sk-device-tablet{
     width:154px !important;
