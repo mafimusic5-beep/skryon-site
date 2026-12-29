@@ -5844,5 +5844,91 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 </style>
 <!-- /SKRYON_SECTION_RHYTHM_V2 -->
+
+<style id="skryon-device-composition-v1">
+/* Composition only: existing screen illustrations and hardware are unchanged. */
+#skryon-devices .sk-device-stage {
+  --sk-center-shift:34px;
+  --sk-laptop-half:218.4px;
+  --sk-device-gap:22px;
+  --sk-phone-scale:.86;
+  --sk-laptop-scale:1.12;
+  --sk-tablet-scale:.84;
+  --sk-side-bottom:18px;
+  --sk-center-bottom:12px;
+  box-sizing:border-box;
+  width:100%;
+  max-width:920px;
+  height:286px !important;
+  min-height:0 !important;
+  margin:26px auto 0 !important;
+}
+#skryon-devices .sk-device-stage > .sk-device-phone {
+  left:auto !important;
+  right:calc(50% + var(--sk-center-shift) + var(--sk-laptop-half) + var(--sk-device-gap)) !important;
+  bottom:var(--sk-side-bottom) !important;
+  transform-origin:right bottom !important;
+  transform:scale(var(--sk-phone-scale)) !important;
+}
+#skryon-devices .sk-device-stage > .sk-device-laptop {
+  left:calc(50% - var(--sk-center-shift)) !important;
+  right:auto !important;
+  bottom:var(--sk-center-bottom) !important;
+  transform-origin:center bottom !important;
+  transform:translateX(-50%) scale(var(--sk-laptop-scale)) !important;
+  z-index:5 !important;
+}
+#skryon-devices .sk-device-stage > .sk-device-tablet {
+  left:calc(50% - var(--sk-center-shift) + var(--sk-laptop-half) + var(--sk-device-gap)) !important;
+  right:auto !important;
+  bottom:var(--sk-side-bottom) !important;
+  transform-origin:left bottom !important;
+  transform:scale(var(--sk-tablet-scale)) !important;
+}
+@media (min-width:721px) and (max-width:900px) {
+  #skryon-devices .sk-device-stage {
+    --sk-center-shift:31px;--sk-laptop-half:167.7px;--sk-device-gap:17px;
+    --sk-phone-scale:.74;--sk-laptop-scale:.86;--sk-tablet-scale:.74;
+    height:254px !important;
+  }
+}
+@media (min-width:601px) and (max-width:720px) {
+  #skryon-devices .sk-device-stage {
+    --sk-center-shift:32px;--sk-laptop-half:136.5px;--sk-device-gap:14px;
+    --sk-phone-scale:.62;--sk-laptop-scale:.70;--sk-tablet-scale:.67;
+    height:233px !important;
+  }
+}
+@media (max-width:600px) {
+  #skryon-devices .sk-device-stage {
+    --sk-center-shift:11px;--sk-laptop-half:114.8px;--sk-device-gap:12px;
+    --sk-phone-scale:.92;--sk-laptop-scale:1.12;--sk-tablet-scale:.86;
+    --sk-side-bottom:12px;--sk-center-bottom:8px;
+    height:174px !important;
+    margin-top:23px !important;
+  }
+}
+@media (max-width:479px) {
+  #skryon-devices .sk-device-stage {
+    --sk-center-shift:8px;--sk-laptop-half:96.35px;--sk-device-gap:8px;
+    --sk-phone-scale:.80;--sk-laptop-scale:.94;--sk-tablet-scale:.72;
+    height:151px !important;
+  }
+}
+@media (max-width:390px) {
+  #skryon-devices .sk-device-stage {
+    --sk-center-shift:6px;--sk-laptop-half:83.025px;--sk-device-gap:6px;
+    --sk-phone-scale:.78;--sk-laptop-scale:.81;--sk-tablet-scale:.68;
+    height:148px !important;
+  }
+}
+@media (max-width:350px) {
+  #skryon-devices .sk-device-stage {
+    --sk-center-shift:6px;--sk-laptop-half:73.8px;--sk-device-gap:5px;
+    --sk-phone-scale:.67;--sk-laptop-scale:.72;--sk-tablet-scale:.60;
+    height:132px !important;
+  }
+}
+</style>
 </body>
 </html>
