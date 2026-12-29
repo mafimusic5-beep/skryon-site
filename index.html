@@ -6114,5 +6114,34 @@ document.addEventListener('DOMContentLoaded', function () {
   #skryon-devices .sk-notebook-palmrest{border-width:.6px}
 }
 </style>
+<style id="skryon-landscape-tablet-v1">
+/* Rotate the right-hand tablet housing without rotating its interface. */
+#skryon-devices .sk-device-stage > .sk-device-tablet{
+  width:300px !important;
+  height:230px !important;
+}
+#skryon-devices .sk-device-tablet .sk-reliability-state{gap:7px;gap:3cqw}
+#skryon-devices .sk-device-tablet .sk-reliability-panther{width:44%}
+#skryon-devices .sk-device-tablet .sk-reliability-state strong{
+  font-size:12px;
+  font-size:clamp(7px,6.1cqw,18px);
+}
+@media(min-width:601px) and (max-width:900px){
+  #skryon-devices .sk-device-stage > .sk-device-tablet{
+    left:auto !important;
+    right:2% !important;
+    transform-origin:right bottom !important;
+  }
+}
+@media(max-width:600px){
+  #skryon-devices .sk-device-stage > .sk-device-tablet{
+    width:154px !important;
+    height:108px !important;
+    left:auto !important;
+    right:0 !important;
+    transform-origin:right bottom !important;
+  }
+}
+</style>
 </body>
 </html>
