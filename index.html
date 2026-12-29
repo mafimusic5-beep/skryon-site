@@ -6241,6 +6241,11 @@ document.addEventListener('DOMContentLoaded', function () {
 @media(max-width:600px){
   .sk-story__hand-scene{width:min(100vw,390px);max-width:calc(100% + 24px)}
 }
+/* Mobile: right-hand grip. Desktop keeps the original left-hand grip.
+   Mirror only the photograph, never the live text or panther on the display. */
+@media(max-width:720px), (max-width:900px) and (hover:none) and (pointer:coarse){
+  .sk-story__hand-photo{transform:scaleX(-1)}
+}
 </style>
 </body>
 </html>
