@@ -3619,15 +3619,33 @@ main,
       
 
       <div class="sk-device-phone">
-        <div class="sk-mini-screen"></div>
+        <div class="sk-mini-screen" aria-hidden="true">
+          <span class="sk-mini-brand">Skryon</span>
+          <div class="sk-mini-view">
+            <span class="sk-mini-orb"></span>
+            <strong>Защищено</strong>
+          </div>
+        </div>
       </div>
 
       <div class="sk-device-laptop">
-        <div class="sk-mini-screen"></div>
+        <div class="sk-mini-screen" aria-hidden="true">
+          <span class="sk-mini-brand">SKRYON VPN</span>
+          <div class="sk-mini-view">
+            <strong>Соединение защищено</strong>
+            <span class="sk-mini-orb"></span>
+          </div>
+        </div>
       </div>
 
       <div class="sk-device-tablet">
-        <div class="sk-mini-screen"></div>
+        <div class="sk-mini-screen" aria-hidden="true">
+          <span class="sk-mini-brand">Skryon</span>
+          <div class="sk-mini-view">
+            <span class="sk-mini-orb"></span>
+            <strong>Защищено</strong>
+          </div>
+        </div>
       </div>
 
       
@@ -5821,36 +5839,81 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 </style>
 <!-- /SKRYON_SECTION_RHYTHM_V2 -->
-
-<style id="skryon-calm-material">
-/* Quiet material treatment. Device figures and hero are intentionally excluded. */
-.sk-pricing .sk-pricing__cards > .sk-price-card {
-  background:linear-gradient(155deg,#f8faf7 0%,#f0f4ef 100%) !important;
-  box-shadow:inset 0 0 0 1px rgba(17,37,25,.07), inset 0 1px 0 rgba(255,255,255,.85), 0 12px 28px rgba(19,34,24,.045) !important;
+<style id="skryon-mini-screen-unified">
+/* Only the screen contents of the three miniature devices.
+   Their shells, cameras, proportions, shadows and positioning are untouched. */
+#skryon-devices .sk-mini-screen {
+  background: #f8f9f6;
+  color: #111512;
 }
-.sk-pricing .sk-pricing__cards > .sk-price-card--featured {
-  background:linear-gradient(155deg,#f2f7f1 0%,#e7efe8 100%) !important;
-  box-shadow:inset 0 0 0 1px rgba(23,107,67,.10), inset 0 1px 0 rgba(255,255,255,.85), 0 12px 28px rgba(19,34,24,.055) !important;
+#skryon-devices .sk-mini-screen::before {
+  content: none;
+  display: none;
 }
-.sk-gplay-wrap .sk-device-picker .sk-device-tabs {
-  background:linear-gradient(180deg,#f8f9f7,#f0f2ef);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 6px 16px rgba(17,31,23,.055);
+#skryon-devices .sk-mini-brand {
+  position:absolute;
+  top:12%;
+  left:12%;
+  font-size:12px;
+  line-height:1;
+  font-weight:500;
+  letter-spacing:-.02em;
 }
-.sk-gplay-wrap .sk-device-picker .sk-device-download {
-  box-shadow:0 7px 17px rgba(17,31,23,.11);
+#skryon-devices .sk-mini-view {
+  position:absolute;
+  top:53%;
+  left:0;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  text-align:center;
 }
-.sk-pricing .sk-pricing__intro p,
-.sk-gplay-wrap .sk-device-picker .sk-device-description,
-.sk-gplay-wrap .sk-device-picker .sk-device-steps {
-  color:#727b74 !important;
+#skryon-devices .sk-mini-view strong {
+  font-size:12px;
+  font-weight:600;
+  line-height:1.15;
+  letter-spacing:-.03em;
+  white-space:nowrap;
 }
-@media (max-width:600px) {
-  .sk-pricing .sk-pricing__cards > .sk-price-card {
-    box-shadow:inset 0 0 0 1px rgba(17,37,25,.07), inset 0 1px 0 rgba(255,255,255,.85) !important;
-  }
-  .sk-pricing .sk-pricing__cards > .sk-price-card--featured {
-    box-shadow:inset 0 0 0 1px rgba(23,107,67,.10), inset 0 1px 0 rgba(255,255,255,.85) !important;
-  }
+#skryon-devices .sk-mini-orb {
+  position:relative;
+  display:block;
+  width:min(56%,86px);
+  aspect-ratio:1;
+  border-radius:50%;
+  border:1px solid rgba(23,107,67,.18);
+  box-sizing:border-box;
+  background:
+    radial-gradient(circle, #176b43 0 20%, transparent 21%),
+    radial-gradient(circle, transparent 0 33%, rgba(23,107,67,.12) 34% 35%, transparent 36%),
+    radial-gradient(circle, transparent 0 42%, rgba(23,107,67,.12) 43% 44%, transparent 45%);
+}
+#skryon-devices .sk-device-tablet .sk-mini-brand {font-size:14px;}
+#skryon-devices .sk-device-tablet .sk-mini-view strong {font-size:16px;}
+#skryon-devices .sk-device-laptop .sk-mini-brand {
+  top:15%;left:0;width:100%;text-align:center;
+  color:#929793;font-size:10px;letter-spacing:.16em;
+}
+#skryon-devices .sk-device-laptop .sk-mini-view {
+  top:57%;gap:11px;
+}
+#skryon-devices .sk-device-laptop .sk-mini-view strong {font-size:18px;font-weight:500;}
+#skryon-devices .sk-device-laptop .sk-mini-orb {
+  width:min(17%,56px);border:0;
+  background:radial-gradient(circle,#176b43 0 19%,rgba(23,107,67,.13) 20% 39%,rgba(23,107,67,.045) 40% 69%,transparent 71%);
+}
+@media (max-width:900px) {
+  #skryon-devices .sk-mini-brand {font-size:8px;}
+  #skryon-devices .sk-mini-view {gap:7px;}
+  #skryon-devices .sk-mini-view strong {font-size:8px;}
+  #skryon-devices .sk-device-tablet .sk-mini-brand {font-size:9px;}
+  #skryon-devices .sk-device-tablet .sk-mini-view strong {font-size:10px;}
+  #skryon-devices .sk-device-laptop .sk-mini-brand {font-size:7px;}
+  #skryon-devices .sk-device-laptop .sk-mini-view {gap:5px;}
+  #skryon-devices .sk-device-laptop .sk-mini-view strong {font-size:10px;}
 }
 </style>
 </body>
