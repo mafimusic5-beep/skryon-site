@@ -3640,10 +3640,7 @@ main,
           </div>
         </div>
         <div class="sk-notebook-base" aria-hidden="true">
-          <div class="sk-notebook-deck">
-            <span class="sk-notebook-keys"></span>
-            <span class="sk-notebook-trackpad"></span>
-          </div>
+          <div class="sk-notebook-deck"></div>
           <span class="sk-notebook-edge"></span>
         </div>
       </div>
@@ -6032,9 +6029,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 }
 </style>
-<style id="skryon-notebook-body-v1">
-/* The central device is an open notebook; the original display, side devices
-   and responsive trio composition remain unchanged. */
+<style id="skryon-notebook-body-v2">
+/* Only the central notebook base: a smooth matte silhouette. */
 #skryon-devices .sk-device-stage>.sk-device-laptop {
   overflow:visible !important;
   border-radius:18px 18px 4px 4px !important;
@@ -6043,54 +6039,28 @@ document.addEventListener('DOMContentLoaded', function () {
   content:none !important;
   display:none !important;
 }
-#skryon-devices .sk-notebook-base {
+#skryon-devices .sk-notebook-base{
   position:absolute;
   z-index:2;
   top:calc(100% - 1px);
   left:-8%;
   width:116%;
-  height:30px;
+  height:21px;
   pointer-events:none;
-  filter:drop-shadow(0 5px 5px rgba(13,17,15,.13));
+  filter:drop-shadow(0 5px 5px rgba(13,17,15,.12));
 }
 #skryon-devices .sk-notebook-deck{
   position:absolute;
-  inset:0 0 5px;
-  overflow:hidden;
-  clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);
-  background:linear-gradient(180deg,#434946 0%,#777d79 38%,#929894 100%);
-}
-#skryon-devices .sk-notebook-keys {
-  position:absolute;
-  top:10%;
-  left:12%;
-  width:76%;
-  height:47%;
-  clip-path:polygon(3% 0,97% 0,100% 100%,0 100%);
-  background:
-    repeating-linear-gradient(90deg,transparent 0 6px,rgba(123,130,126,.84) 6px 7px),
-    repeating-linear-gradient(0deg,#242a27 0 3px,#828985 3px 4px);
-  border:1px solid #565d59;
-  border-radius:1px;
-}
-#skryon-devices .sk-notebook-trackpad{
-  position:absolute;
-  bottom:8%;
-  left:39%;
-  width:22%;
-  height:29%;
-  border:1px solid rgba(47,53,50,.72);
-  background:rgba(200,205,201,.24);
-  border-radius:2px;
+  inset:0 0 6px;
+  clip-path:polygon(7% 0,93% 0,99.8% 91%,99.5% 100%,.5% 100%,.2% 91%);
+  background:linear-gradient(180deg,#313634 0%,#4b504d 100%);
 }
 #skryon-devices .sk-notebook-edge{
   position:absolute;
-  left:0;
-  right:0;
-  bottom:0;
-  height:6px;
-  border-radius:0 0 14px 14px;
-  background:linear-gradient(180deg,#a7aca9 0%,#646b67 30%,#3a403d 100%);
+  inset:auto 0 0;
+  height:7px;
+  border-radius:2px 2px 14px 14px;
+  background:linear-gradient(180deg,#626764 0%,#454a47 38%,#303532 100%);
 }
 #skryon-devices .sk-notebook-edge::after{
   content:"";
@@ -6098,22 +6068,16 @@ document.addEventListener('DOMContentLoaded', function () {
   top:0;
   left:43%;
   width:14%;
-  height:2px;
-  border-radius:0 0 4px 4px;
-  background:rgba(28,32,30,.56);
+  height:3px;
+  border-radius:0 0 5px 5px;
+  background:#262a28;
 }
 @media(max-width:600px){
-  #skryon-devices .sk-device-stage>.sk-device-laptop {border-radius:13px 13px 3px 3px !important}
-  #skryon-devices .sk-notebook-base{height:22px}
+  #skryon-devices .sk-device-stage>.sk-device-laptop{border-radius:13px 13px 3px 3px !important}
+  #skryon-devices .sk-notebook-base{height:15px}
   #skryon-devices .sk-notebook-deck{bottom:4px}
   #skryon-devices .sk-notebook-edge{height:5px}
-  #skryon-devices .sk-notebook-keys{
-    background:
-      repeating-linear-gradient(90deg,transparent 0 3px,rgba(123,130,126,.8) 3px 4px),
-      repeating-linear-gradient(0deg,#242a27 0 2px,#828985 2px 3px);
-    border-width:.5px;
-  }
-  #skryon-devices .sk-notebook-trackpad{border-width:.5px}
+  #skryon-devices .sk-notebook-edge::after{height:2px}
 }
 </style>
 </body>
