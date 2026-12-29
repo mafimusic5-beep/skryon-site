@@ -3632,10 +3632,17 @@ main,
 
       <div class="sk-device-laptop">
         <div class="sk-mini-screen">
-          <div class="sk-reliability-preview" role="img" aria-label="Иллюстрация стабильного соединения Skryon: всё в порядке">
-            <div class="sk-reliability-state" aria-hidden="true">
-              <img class="sk-reliability-panther" src="/assets/skryon-product-panther-v1.png" width="768" height="460" alt="" loading="lazy" decoding="async">
-              <strong>Всё в порядке</strong>
+          <div class="sk-notebook-desktop" role="img" aria-label="Иллюстрация приложения Skryon, открытого на рабочем столе компьютера: всё в порядке">
+            <div class="sk-notebook-app" aria-hidden="true">
+              <div class="sk-notebook-appbar"><span><b>Skryon</b> <small>VPN</small></span><span class="sk-notebook-window-controls"><i></i><i></i><i></i></span></div>
+              <div class="sk-notebook-appstate">
+                <img src="/assets/skryon-product-panther-v1.png" width="768" height="460" alt="" loading="lazy" decoding="async">
+                <strong>Всё в порядке</strong>
+              </div>
+              <div class="sk-notebook-appfooter"><span>Франкфурт</span><span class="sk-notebook-appbutton">Отключить VPN</span></div>
+            </div>
+            <div class="sk-notebook-taskbar" aria-hidden="true">
+              <span class="sk-notebook-system-icon"></span><span class="sk-notebook-folder-icon"></span><span class="sk-notebook-app-icon">S</span>
             </div>
           </div>
         </div>
@@ -6156,6 +6163,80 @@ document.addEventListener('DOMContentLoaded', function () {
     right:0 !important;
     transform-origin:right bottom !important;
   }
+}
+</style>
+<style id="skryon-notebook-desktop-v1">
+/* Laptop desktop, with one centered, non-interactive Skryon application preview. */
+#skryon-devices .sk-notebook-desktop{
+  position:absolute;inset:0;overflow:hidden;
+  container-type:inline-size;
+  background:
+    radial-gradient(ellipse at 86% 12%,#f0f1ee 0%,transparent 62%),
+    linear-gradient(145deg,#c7ceca 0%,#dce1dc 47%,#bdc6c0 100%);
+  color:#141715;
+}
+#skryon-devices .sk-notebook-app{
+  position:absolute;left:50%;top:46%;
+  transform:translate(-50%,-50%);
+  width:60%;height:78%;
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  box-sizing:border-box;overflow:hidden;
+  border:1px solid rgba(81,89,83,.19);border-radius:1.9cqw;
+  background:#fafbf9;
+  box-shadow:0 2cqw 6cqw rgba(27,36,31,.13);
+}
+#skryon-devices .sk-notebook-appbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.65cqw 2.4cqw 1cqw;
+  font-size:clamp(5px,2.65cqw,12px);line-height:1.1;
+}
+#skryon-devices .sk-notebook-appbar b{font-weight:650}
+#skryon-devices .sk-notebook-appbar small{font-size:.77em;color:#818982}
+#skryon-devices .sk-notebook-window-controls{display:flex;gap:1.2cqw;align-items:center}
+#skryon-devices .sk-notebook-window-controls i{
+  display:block;width:.85cqw;height:.85cqw;
+  background:#9a9f99;border-radius:50%;
+}
+#skryon-devices .sk-notebook-appstate{
+  min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:.7cqw;padding:0 2cqw;text-align:center;
+}
+#skryon-devices .sk-notebook-appstate img{
+  width:67%;max-height:70%;height:auto;object-fit:contain;display:block;
+  mix-blend-mode:multiply;
+}
+#skryon-devices .sk-notebook-appstate strong{
+  font-size:clamp(7px,3.8cqw,17px);
+  font-weight:650;letter-spacing:-.03em;line-height:1.14;white-space:nowrap;
+}
+#skryon-devices .sk-notebook-appfooter{
+  display:grid;gap:.65cqw;padding:0 2.4cqw 1.8cqw;
+  font-size:clamp(4px,1.9cqw,9px);font-weight:550;line-height:1.05;
+}
+#skryon-devices .sk-notebook-appbutton{
+  display:block;border:1px solid #aebfb4;border-radius:2cqw;
+  text-align:center;font-size:.88em;font-weight:400;padding:.6cqw 0;
+}
+#skryon-devices .sk-notebook-taskbar{
+  position:absolute;bottom:0;left:0;right:0;height:8%;
+  display:flex;align-items:center;justify-content:center;gap:1.2cqw;
+  background:rgba(248,249,246,.66);border-top:1px solid rgba(255,255,255,.55);
+}
+#skryon-devices .sk-notebook-taskbar>span{
+  display:block;width:2.55cqw;height:2.55cqw;border-radius:.5cqw;
+}
+#skryon-devices .sk-notebook-system-icon{
+  background:#818e87;
+}
+#skryon-devices .sk-notebook-folder-icon{
+  background:#b0b9a9;
+}
+#skryon-devices .sk-notebook-app-icon{
+  background:#1b201d;color:white;text-align:center;font-size:1.9cqw;line-height:2.55cqw;font-weight:600;
+}
+@media(max-width:600px){
+  #skryon-devices .sk-notebook-app{width:63%;height:79%;border-width:.6px}
+  #skryon-devices .sk-notebook-appbutton{border-width:.5px}
 }
 </style>
 </body>
