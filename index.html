@@ -3748,14 +3748,6 @@ main,
           <span class="sk-tv-home-leg sk-tv-home-leg--left"></span>
           <span class="sk-tv-home-leg sk-tv-home-leg--right"></span>
           <div class="sk-tv-home-console">
-            <div class="sk-tv-home-shelves" aria-hidden="true">
-              <span class="sk-tv-home-shelf"></span>
-              <span class="sk-tv-home-shelf"></span>
-              <span class="sk-tv-home-shelf"></span>
-              <span class="sk-tv-home-shelf"></span>
-              <span class="sk-tv-home-shelf"></span>
-              <span class="sk-tv-home-shelf"></span>
-            </div>
             <div class="sk-tv-home-plant">
               <span class="sk-tv-home-leaf sk-tv-home-leaf--a"></span>
               <span class="sk-tv-home-leaf sk-tv-home-leaf--b"></span>
@@ -6164,50 +6156,6 @@ document.addEventListener('DOMContentLoaded', function () {
     right:0 !important;
     transform-origin:right bottom !important;
   }
-}
-</style>
-<style id="skryon-tv-six-drawers-v2">
-/* Six equal matte drawers with soft gaps and centered round handles. */
-.sk-tv .sk-tv-home-console{
-  border-radius:12px !important;
-  background:#e4e6e2 !important;
-  border:1px solid #dfe2dd !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 12px 24px rgba(0,0,0,.045) !important;
-}
-.sk-tv .sk-tv-home-shelves{
-  position:absolute;
-  inset:5px 6px;
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  grid-template-rows:repeat(2,minmax(0,1fr));
-  gap:4px;
-}
-.sk-tv .sk-tv-home-shelf{
-  display:block;
-  min-width:0;
-  position:relative;
-  border:1px solid rgba(127,134,126,.18);
-  border-radius:4px;
-  background:linear-gradient(180deg,#f3f4f1 0%,#eceeeb 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 1px rgba(0,0,0,.025);
-}
-.sk-tv .sk-tv-home-shelf::after{
-  content:"";
-  position:absolute;
-  left:50%;
-  top:50%;
-  transform:translate(-50%,-50%);
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:linear-gradient(145deg,#8b908a,#676d66);
-  box-shadow:0 1px 2px rgba(0,0,0,.16);
-}
-@media(max-width:600px){
-  .sk-tv .sk-tv-home-console{border-radius:8px !important}
-  .sk-tv .sk-tv-home-shelves{inset:4px 5px;gap:3px}
-  .sk-tv .sk-tv-home-shelf{border-radius:3px}
-  .sk-tv .sk-tv-home-shelf::after{width:5px;height:5px}
 }
 </style>
 </body>
