@@ -6029,8 +6029,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 }
 </style>
-<style id="skryon-notebook-body-v2">
-/* Only the central notebook base: a smooth matte silhouette. */
+<style id="skryon-notebook-body-v4">
+/* Concept 1: a single smooth, dark notebook shell with recessed opening notch. */
 #skryon-devices .sk-device-stage>.sk-device-laptop {
   overflow:visible !important;
   border-radius:18px 18px 4px 4px !important;
@@ -6045,22 +6045,23 @@ document.addEventListener('DOMContentLoaded', function () {
   top:calc(100% - 1px);
   left:-8%;
   width:116%;
-  height:21px;
+  height:23px;
   pointer-events:none;
   filter:drop-shadow(0 5px 5px rgba(13,17,15,.12));
 }
 #skryon-devices .sk-notebook-deck{
   position:absolute;
-  inset:0 0 6px;
-  clip-path:polygon(7% 0,93% 0,99.8% 91%,99.5% 100%,.5% 100%,.2% 91%);
-  background:linear-gradient(180deg,#313634 0%,#4b504d 100%);
+  inset:0 0 auto;
+  height:5px;
+  clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);
+  background:#252726;
 }
 #skryon-devices .sk-notebook-edge{
   position:absolute;
-  inset:auto 0 0;
-  height:7px;
-  border-radius:2px 2px 14px 14px;
-  background:linear-gradient(180deg,#626764 0%,#454a47 38%,#303532 100%);
+  inset:4px 0 0;
+  border-radius:2px 2px 13px 13px;
+  background:linear-gradient(180deg,#383a39 0%,#2d2f2e 25%,#252726 66%,#1b1d1c 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
 }
 #skryon-devices .sk-notebook-edge::after{
   content:"";
@@ -6068,16 +6069,17 @@ document.addEventListener('DOMContentLoaded', function () {
   top:0;
   left:43%;
   width:14%;
-  height:3px;
+  height:6px;
   border-radius:0 0 5px 5px;
-  background:#262a28;
+  background:linear-gradient(180deg,#111312,#202221);
+  box-shadow:0 1px 0 rgba(255,255,255,.09);
 }
 @media(max-width:600px){
   #skryon-devices .sk-device-stage>.sk-device-laptop{border-radius:13px 13px 3px 3px !important}
-  #skryon-devices .sk-notebook-base{height:15px}
-  #skryon-devices .sk-notebook-deck{bottom:4px}
-  #skryon-devices .sk-notebook-edge{height:5px}
-  #skryon-devices .sk-notebook-edge::after{height:2px}
+  #skryon-devices .sk-notebook-base{height:16px}
+  #skryon-devices .sk-notebook-deck{height:3px}
+  #skryon-devices .sk-notebook-edge{top:3px}
+  #skryon-devices .sk-notebook-edge::after{height:4px}
 }
 </style>
 </body>
