@@ -3765,20 +3765,18 @@ main,
     <div class="sk-story__grid">
 
       <div class="sk-story__phone-wrap">
-
         <div class="sk-story__phone">
-          <div class="sk-story__phone-screen"><div class="sk-android-preview" role="img" aria-label="Реальный экран Skryon для Android: VPN подключён, всё в порядке"></div></div>
+          <div class="sk-story__phone-screen">
+            <div class="sk-story__status-preview" role="img" aria-label="Пример активного Skryon: всё в порядке, ваше соединение защищено, скорость сети в норме">
+              <div class="sk-story__status-content" aria-hidden="true">
+                <img src="/assets/skryon-product-panther-v1.png" width="768" height="460" alt="" loading="lazy" decoding="async">
+                <strong>Всё в порядке</strong>
+                <span class="sk-story__status-caption">Ваше соединение защищено</span>
+                <span class="sk-story__status-quality">Скорость сети в норме</span>
+              </div>
+            </div>
+          </div>
         </div>
-
-
-        <div class="sk-story__chip sk-story__chip--a">
-          ● Подключено
-        </div>
-
-        <div class="sk-story__chip sk-story__chip--b">
-          Автоподключение
-        </div>
-
       </div>
 
 
@@ -6221,6 +6219,34 @@ document.addEventListener('DOMContentLoaded', function () {
   display:grid;place-items:center;background:#fff;
   font-family:Arial,sans-serif;font-size:1.43cqw;font-weight:400;
   color:#4e5968;line-height:1;white-space:nowrap;
+}
+</style>
+<style id="skryon-story-status-only-v1">
+/* Uncluttered connection-state illustration; the original phone housing is unchanged. */
+.sk-story__status-preview{
+  position:absolute;inset:0;display:grid;place-items:center;
+  container-type:inline-size;overflow:hidden;
+  color:#141715;background:#fff;text-align:center;pointer-events:none;
+}
+.sk-story__status-content{
+  box-sizing:border-box;width:100%;padding:0 4%;
+  display:flex;flex-direction:column;align-items:center;
+}
+.sk-story__status-content img{
+  width:100%;height:auto;display:block;object-fit:contain;flex:none;
+  margin-bottom:5cqw;
+}
+.sk-story__status-content strong{
+  display:block;font-size:clamp(18px,7.8cqw,28px);
+  font-weight:650;letter-spacing:-.035em;line-height:1.13;
+}
+.sk-story__status-caption{
+  display:block;margin-top:3cqw;font-size:clamp(11px,4.7cqw,16px);
+  color:#767e79;line-height:1.35;white-space:nowrap;
+}
+.sk-story__status-quality{
+  display:block;margin-top:3.3cqw;font-size:clamp(10px,4.2cqw,14px);
+  font-weight:500;line-height:1.25;color:#299c52;
 }
 </style>
 </body>
