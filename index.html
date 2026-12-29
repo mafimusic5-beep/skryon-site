@@ -6029,11 +6029,12 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 }
 </style>
-<style id="skryon-notebook-body-v4">
-/* Concept 1: a single smooth, dark notebook shell with recessed opening notch. */
+<style id="skryon-notebook-body-v5">
+/* Slim monolithic notebook with a restrained three-quarter perspective. */
 #skryon-devices .sk-device-stage>.sk-device-laptop {
   overflow:visible !important;
   border-radius:18px 18px 4px 4px !important;
+  transform:translateX(-50%) perspective(1000px) rotateY(-11deg) rotateX(4deg) scale(var(--sk-laptop-scale)) !important;
 }
 #skryon-devices .sk-device-stage>.sk-device-laptop::after {
   content:none !important;
@@ -6045,20 +6046,20 @@ document.addEventListener('DOMContentLoaded', function () {
   top:calc(100% - 1px);
   left:-8%;
   width:116%;
-  height:23px;
+  height:15px;
   pointer-events:none;
   filter:drop-shadow(0 5px 5px rgba(13,17,15,.12));
 }
 #skryon-devices .sk-notebook-deck{
   position:absolute;
   inset:0 0 auto;
-  height:5px;
+  height:3px;
   clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);
   background:#252726;
 }
 #skryon-devices .sk-notebook-edge{
   position:absolute;
-  inset:4px 0 0;
+  inset:3px 0 0;
   border-radius:2px 2px 13px 13px;
   background:linear-gradient(180deg,#383a39 0%,#2d2f2e 25%,#252726 66%,#1b1d1c 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
@@ -6069,17 +6070,17 @@ document.addEventListener('DOMContentLoaded', function () {
   top:0;
   left:43%;
   width:14%;
-  height:6px;
+  height:4px;
   border-radius:0 0 5px 5px;
   background:linear-gradient(180deg,#111312,#202221);
   box-shadow:0 1px 0 rgba(255,255,255,.09);
 }
 @media(max-width:600px){
-  #skryon-devices .sk-device-stage>.sk-device-laptop{border-radius:13px 13px 3px 3px !important}
-  #skryon-devices .sk-notebook-base{height:16px}
-  #skryon-devices .sk-notebook-deck{height:3px}
-  #skryon-devices .sk-notebook-edge{top:3px}
-  #skryon-devices .sk-notebook-edge::after{height:4px}
+  #skryon-devices .sk-device-stage>.sk-device-laptop{border-radius:13px 13px 3px 3px !important;transform:translateX(-50%) perspective(720px) rotateY(-10deg) rotateX(4deg) scale(var(--sk-laptop-scale)) !important}
+  #skryon-devices .sk-notebook-base{height:11px}
+  #skryon-devices .sk-notebook-deck{height:2px}
+  #skryon-devices .sk-notebook-edge{top:2px}
+  #skryon-devices .sk-notebook-edge::after{height:3px}
 }
 </style>
 </body>
