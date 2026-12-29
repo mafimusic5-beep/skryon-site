@@ -3620,42 +3620,36 @@ main,
       
 
       <div class="sk-device-phone">
-        <div class="sk-mini-screen"><div class="sk-product-preview sk-product-preview--portrait" role="img" aria-label="Иллюстрация приложения Skryon: защищённое соединение с Франкфуртом">
-              <div class="sk-product-preview__top" aria-hidden="true"><span><b>Skryon</b> <small>VPN</small></span></div>
-              <img class="sk-product-preview__panther" src="/assets/skryon-product-panther-v1.png" width="768" height="460" alt="" loading="lazy" decoding="async" />
-              <div class="sk-product-preview__status" aria-hidden="true"><strong>Всё в порядке</strong><span>Ваше соединение безопасно</span></div>
-              <div class="sk-product-preview__controls" aria-hidden="true">
-                <div class="sk-product-preview__server"><small>Сервер</small><span><i class="sk-product-preview__flag"></i> Франкфурт</span></div>
-                <span class="sk-product-preview__button">Отключить VPN</span>
-                <div class="sk-product-preview__nav"><span>Главная</span><span>Расширенные</span></div>
-              </div>
-            </div></div>
+        <div class="sk-mini-screen">
+          <div class="sk-reliability-preview" role="img" aria-label="Иллюстрация стабильного соединения Skryon: всё в порядке">
+            <div class="sk-reliability-state" aria-hidden="true">
+              <span class="sk-reliability-orb"><i></i></span>
+              <strong>Всё в порядке</strong>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="sk-device-laptop">
-        <div class="sk-mini-screen"><div class="sk-product-preview sk-product-preview--wide" role="img" aria-label="Иллюстрация приложения Skryon: защищённое соединение с Франкфуртом">
-              <div class="sk-product-preview__top" aria-hidden="true"><span><b>Skryon</b> <small>VPN</small></span><span class="sk-product-preview__place">Франкфурт-на-Майне</span></div>
-              <img class="sk-product-preview__panther" src="/assets/skryon-product-panther-v1.png" width="768" height="460" alt="" loading="lazy" decoding="async" />
-              <div class="sk-product-preview__status" aria-hidden="true"><strong>Всё в порядке</strong><span>Ваше соединение безопасно</span></div>
-              <div class="sk-product-preview__controls" aria-hidden="true">
-                <div class="sk-product-preview__server"><small>Сервер</small><span><i class="sk-product-preview__flag"></i> Франкфурт</span></div>
-                <span class="sk-product-preview__button">Отключить VPN</span>
-                <div class="sk-product-preview__nav"><span>Главная</span><span>Расширенные</span></div>
-              </div>
-            </div></div>
+        <div class="sk-mini-screen">
+          <div class="sk-reliability-preview" role="img" aria-label="Иллюстрация стабильного соединения Skryon: всё в порядке">
+            <div class="sk-reliability-state" aria-hidden="true">
+              <span class="sk-reliability-orb"><i></i></span>
+              <strong>Всё в порядке</strong>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="sk-device-tablet">
-        <div class="sk-mini-screen"><div class="sk-product-preview sk-product-preview--portrait" role="img" aria-label="Иллюстрация приложения Skryon: защищённое соединение с Франкфуртом">
-              <div class="sk-product-preview__top" aria-hidden="true"><span><b>Skryon</b> <small>VPN</small></span></div>
-              <img class="sk-product-preview__panther" src="/assets/skryon-product-panther-v1.png" width="768" height="460" alt="" loading="lazy" decoding="async" />
-              <div class="sk-product-preview__status" aria-hidden="true"><strong>Всё в порядке</strong><span>Ваше соединение безопасно</span></div>
-              <div class="sk-product-preview__controls" aria-hidden="true">
-                <div class="sk-product-preview__server"><small>Сервер</small><span><i class="sk-product-preview__flag"></i> Франкфурт</span></div>
-                <span class="sk-product-preview__button">Отключить VPN</span>
-                <div class="sk-product-preview__nav"><span>Главная</span><span>Расширенные</span></div>
-              </div>
-            </div></div>
+        <div class="sk-mini-screen">
+          <div class="sk-reliability-preview" role="img" aria-label="Иллюстрация стабильного соединения Skryon: всё в порядке">
+            <div class="sk-reliability-state" aria-hidden="true">
+              <span class="sk-reliability-orb"><i></i></span>
+              <strong>Всё в порядке</strong>
+            </div>
+          </div>
+        </div>
       </div>
 
       
@@ -5935,6 +5929,91 @@ document.addEventListener('DOMContentLoaded', function () {
     --sk-phone-scale:.70;--sk-laptop-scale:1.04;--sk-tablet-scale:.72;
     --sk-center-bottom:40px;
     height:178px !important;
+  }
+}
+</style>
+<style id="skryon-reliability-screen-v1">
+/* Only the screen surface; preserve the selected device composition and hardware. */
+#skryon-devices .sk-mini-screen {
+  background:#f8f9f6 !important;
+}
+#skryon-devices .sk-reliability-preview {
+  position:absolute;
+  inset:0;
+  container-type:inline-size;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:#f8f9f6;
+  color:#111512;
+  pointer-events:none;
+}
+#skryon-devices .sk-reliability-state {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  gap:6cqw;
+  width:100%;
+  padding:0 4%;
+  box-sizing:border-box;
+  text-align:center;
+}
+#skryon-devices .sk-reliability-orb {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:52%;
+  aspect-ratio:1;
+  border:1px solid rgba(23,107,67,.15);
+  border-radius:50%;
+  box-sizing:border-box;
+}
+#skryon-devices .sk-reliability-orb::before,
+#skryon-devices .sk-reliability-orb::after {
+  content:"";
+  position:absolute;
+  inset:13%;
+  border:1px solid rgba(23,107,67,.12);
+  border-radius:50%;
+  box-sizing:border-box;
+}
+#skryon-devices .sk-reliability-orb::after {
+  inset:26%;
+}
+#skryon-devices .sk-reliability-orb i {
+  display:block;
+  width:33%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#176b43;
+}
+#skryon-devices .sk-reliability-state strong {
+  display:block;
+  font-size:10px;
+  font-size:clamp(6px,8.6cqw,20px);
+  font-weight:600;
+  line-height:1.2;
+  letter-spacing:-.03em;
+  white-space:nowrap;
+}
+#skryon-devices .sk-device-laptop .sk-reliability-state {
+  gap:12px;
+  gap:3cqw;
+}
+#skryon-devices .sk-device-laptop .sk-reliability-orb {
+  width:21%;
+}
+#skryon-devices .sk-device-laptop .sk-reliability-state strong {
+  font-size:18px;
+  font-size:clamp(11px,5.5cqw,30px);
+}
+@supports not (font-size:1cqw) {
+  @media (max-width:600px) {
+    #skryon-devices .sk-reliability-state {gap:5px}
+    #skryon-devices .sk-reliability-state strong {font-size:7px}
+    #skryon-devices .sk-device-laptop .sk-reliability-state strong {font-size:11px}
   }
 }
 </style>
