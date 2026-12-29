@@ -6230,8 +6230,11 @@ document.addEventListener('DOMContentLoaded', function () {
 .sk-story__hand-photo{
   position:absolute;inset:0;width:100%;height:100%;display:block;
   object-fit:contain;pointer-events:none;
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%);
-  mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%);
+  filter:saturate(.77);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 79%,transparent 100%),linear-gradient(to right,transparent 0%,#000 4%,#000 96%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 79%,transparent 100%),linear-gradient(to right,transparent 0%,#000 4%,#000 96%,transparent 100%);
+  mask-composite:intersect;
 }
 .sk-story__hand-display{
   position:absolute;left:27.15%;top:6.51%;width:45.7%;height:62.3%;
@@ -6239,7 +6242,10 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 .sk-story__hand-display .sk-status-content{padding:0 3%}
 @media(max-width:600px){
-  .sk-story__hand-scene{width:min(100vw,390px);max-width:calc(100% + 24px)}
+  /* The wrist enters from the viewport edge, not a visibly clipped inset rectangle. */
+  .sk-story__phone-wrap{width:100%;min-width:0}
+  .sk-story__hand-scene{width:min(100vw,460px);max-width:none;justify-self:center;margin-bottom:-14px}
+  .sk-story{padding-bottom:12px !important}
 }
 /* Mobile: right-hand grip. Desktop keeps the original left-hand grip.
    Mirror only the photograph, never the live text or panther on the display. */
